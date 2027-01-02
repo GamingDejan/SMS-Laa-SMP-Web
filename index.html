@@ -974,23 +974,33 @@
       evt.currentTarget.classList.add("active");
     }
 
-    fetch("https://api.mcsrvstat.us/3/mc.smslaasmp.de", { cache: "no-store" })
-      .then(r => r.json())
-      .then(d => {
-        const el = document.getElementById("statusText");
-        const dot = document.getElementById("statusDot");
+    async function refreshServerStatus() {
+      const el = document.getElementById("statusText");
+      const dot = document.getElementById("statusDot");
+
+      try {
+        const res = await fetch(`https://api.mcsrvstat.us/3/mc.smslaasmp.de?_=${Date.now()}`, {
+          cache: "no-store"
+        });
+        const d = await res.json();
+
         if (d.online) {
           dot.className = "dot";
           el.textContent = `Online · ${d.players.online}/${d.players.max} Spieler`;
         } else {
           dot.className = "dot offline";
-          el.textContent = "Java & Bedrock · mc.smslaasmp.de";
+          el.textContent = "Offline · mc.smslaasmp.de";
         }
-      })
-      .catch(() => {
-        document.getElementById("statusDot").className = "dot offline";
-        document.getElementById("statusText").textContent = "Java & Bedrock · mc.smslaasmp.de";
-      });
+      } catch {
+        dot.className = "dot offline";
+        el.textContent = "Java & Bedrock · mc.smslaasmp.de";
+      }
+    }
+
+    refreshServerStatus();
+    setInterval(() => {
+      if (!document.hidden) refreshServerStatus();
+    }, 30000);
   </script>
 </body>
 </html>
