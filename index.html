@@ -652,7 +652,7 @@
 
       <h2 class="section-title">Pakete &amp; Ränge</h2>
       <p class="section-sub">
-        Zahlung per Karte in EUR (ohne Anmeldung) oder bar in der Schule mit Gutscheinkarten · Alle Einnahmen abzgl. Gebühren werden gespendet
+        Ausschließlich Gutscheinkarten (Barzahlung in der Schule) · Kein Online-Banking · Alle Einnahmen werden gespendet
       </p>
 
       <section class="shop-grid">
@@ -668,7 +668,7 @@
               <span class="new-price">€0.40</span>
             </div>
             <div class="pkg-actions">
-              <button class="btn btn-primary" type="button" onclick="openBuyModal('Fragments 100 Paket', 0.40, 'https://buy.stripe.com/DEIN_LINK_100')">JETZT KAUFEN</button>
+              <button class="btn btn-primary" type="button" onclick="openBuyModal('Fragments 100 Paket', 0.40)">GUTSCHEIN EINLÖSEN</button>
             </div>
           </div>
         </div>
@@ -685,7 +685,7 @@
               <span class="new-price">€0.70</span>
             </div>
             <div class="pkg-actions">
-              <button class="btn btn-primary" type="button" onclick="openBuyModal('Fragments 250 Paket', 0.70, 'https://buy.stripe.com/DEIN_LINK_250')">JETZT KAUFEN</button>
+              <button class="btn btn-primary" type="button" onclick="openBuyModal('Fragments 250 Paket', 0.70)">GUTSCHEIN EINLÖSEN</button>
             </div>
           </div>
         </div>
@@ -702,7 +702,7 @@
               <span class="new-price">€1.25</span>
             </div>
             <div class="pkg-actions">
-              <button class="btn btn-primary" type="button" onclick="openBuyModal('Fragments 500 Paket', 1.25, 'https://buy.stripe.com/DEIN_LINK_500')">JETZT KAUFEN</button>
+              <button class="btn btn-primary" type="button" onclick="openBuyModal('Fragments 500 Paket', 1.25)">GUTSCHEIN EINLÖSEN</button>
             </div>
           </div>
         </div>
@@ -718,14 +718,14 @@
               <span class="new-price">€1.50</span>
             </div>
             <div class="pkg-actions">
-              <button class="btn btn-secondary" type="button" onclick="openBuyModal('VIP Rang (1 Monat)', 1.50, 'https://buy.stripe.com/DEIN_LINK_VIP')">JETZT KAUFEN</button>
+              <button class="btn btn-secondary" type="button" onclick="openBuyModal('VIP Rang (1 Monat)', 1.50)">GUTSCHEIN EINLÖSEN</button>
             </div>
           </div>
         </div>
       </section>
     </div>
 
-    <!-- TAB 2: GUTSCHEINKARTEN (nur prüfen & Hinweis zur Einlösung) -->
+    <!-- TAB 2: GUTSCHEINKARTEN -->
     <div class="page-tab" id="page-vouchers">
       <section class="voucher-box">
         <h2>Barzahlung in der Schule mit Gutscheinkarten</h2>
@@ -778,25 +778,24 @@
     </div>
   </main>
 
-  <!-- Kauf-Modal -->
+  <!-- Gutschein-Modal (nur Gutscheine) -->
   <div class="modal-backdrop" id="buyModal" aria-hidden="true">
     <div class="modal">
       <div style="display:flex; justify-content:space-between; align-items:center;">
-        <h3 id="modalTitle">Paket kaufen</h3>
+        <h3 id="modalTitle">Gutschein einlösen</h3>
         <button class="btn btn-ghost btn-sm" type="button" onclick="closeBuyModal()">✕</button>
       </div>
       <p style="color:var(--muted); font-size:0.92rem;">
-        Preis: <strong id="modalPrice" style="color:var(--secondary);">€0.00</strong> · Minecraft-Name (Bedrock mit Punkt davor):
+        Wert: <strong id="modalPrice" style="color:var(--secondary);">€0.00</strong> (nur Bar-Gutschein aus der Schule) · Minecraft-Name (Bedrock mit Punkt davor):
       </p>
       <input type="text" id="mcUsername" placeholder="z. B. GamingDejan oder .SpielerName">
       <div class="form-row" style="margin-top:0;">
-        <input type="text" id="modalVoucher" placeholder="Gutscheinkarte (optional)" style="flex:1; text-transform:uppercase;">
+        <input type="text" id="modalVoucher" placeholder="Gutscheincode (z. B. LAA-100-ABCD)" style="flex:1; text-transform:uppercase;">
         <button class="btn btn-ghost" type="button" onclick="prepareVoucherRedeem()">Vormerken</button>
       </div>
       <div class="voucher-status" id="modalVoucherStatus"></div>
       <div class="form-row">
-        <a class="btn btn-primary" id="stripePayBtn" href="#" target="_blank" rel="noopener" style="flex:1;">Mit Karte (Stripe) zahlen</a>
-        <button class="btn btn-secondary" type="button" onclick="copyVoucherRequest()" style="flex:1;">Einlöse-Text kopieren</button>
+        <button class="btn btn-primary" type="button" onclick="copyVoucherRequest()" style="flex:1;">Einlöse-Text kopieren</button>
       </div>
     </div>
   </div>
@@ -810,7 +809,7 @@
 
   <script>
     const CODE_PATTERN = /^LAA-[A-Z0-9]{2,6}-[A-Z0-9]{4,8}$/;
-    let currentBuy = { name: "", price: 0, stripeUrl: "" };
+    let currentBuy = { name: "", price: 0 };
 
     function setStatus(id, type, msg) {
       const el = document.getElementById(id);
@@ -827,20 +826,31 @@
       setStatus("checkVoucherStatus", "info", `Format gültig (${code}). Die tatsächliche Gültigkeit wird beim Einlösen durch den Support geprüft.`);
     }
 
-    function openBuyModal(name, price, stripeUrl) {
-      currentBuy = { name, price, stripeUrl };
+    function openBuyModal(name, price) {
+      currentBuy = { name, price };
       document.getElementById("modalTitle").textContent = name;
       document.getElementById("modalPrice").textContent = `€${price.toFixed(2)}`;
-      document.getElementById("stripePayBtn").href = stripeUrl;
       document.getElementById("modalVoucher").value = "";
       document.getElementById("modalVoucherStatus").className = "voucher-status";
       document.getElementById("modalVoucherStatus").textContent = "";
-      document.getElementById("buyModal").classList.add("open");
+      const modal = document.getElementById("buyModal");
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
     }
 
     function closeBuyModal() {
-      document.getElementById("buyModal").classList.remove("open");
+      const modal = document.getElementById("buyModal");
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
     }
+
+    document.getElementById("buyModal").addEventListener("click", (e) => {
+      if (e.target === e.currentTarget) closeBuyModal();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeBuyModal();
+    });
 
     function prepareVoucherRedeem() {
       const code = document.getElementById("modalVoucher").value.trim().toUpperCase();
@@ -856,8 +866,9 @@
       if (!mc) return setStatus("modalVoucherStatus", "err", "Bitte zuerst deinen Minecraft-Namen eingeben.");
       if (!CODE_PATTERN.test(code)) return setStatus("modalVoucherStatus", "err", "Bitte einen gültigen Gutscheincode eingeben.");
       const text = `Gutschein-Einlösung | Paket: ${currentBuy.name} | Spieler: ${mc} | Code: ${code}`;
-      navigator.clipboard.writeText(text);
-      setStatus("modalVoucherStatus", "ok", `Kopiert: ${text}`);
+      navigator.clipboard.writeText(text)
+        .then(() => setStatus("modalVoucherStatus", "ok", `Kopiert: ${text}`))
+        .catch(() => setStatus("modalVoucherStatus", "err", "Kopieren blockiert – bitte den Text manuell an den Support senden."));
     }
 
     function openPageTab(tab) {
@@ -870,14 +881,15 @@
     }
 
     function copyIP() {
-      navigator.clipboard.writeText("mc.smslaasmp.de");
-      const btn = document.getElementById("copyBtn");
-      btn.textContent = "Kopiert";
-      btn.classList.add("copied");
-      setTimeout(() => {
-        btn.textContent = "Kopieren";
-        btn.classList.remove("copied");
-      }, 1800);
+      navigator.clipboard.writeText("mc.smslaasmp.de").then(() => {
+        const btn = document.getElementById("copyBtn");
+        btn.textContent = "Kopiert";
+        btn.classList.add("copied");
+        setTimeout(() => {
+          btn.textContent = "Kopieren";
+          btn.classList.remove("copied");
+        }, 1800);
+      });
     }
 
     function openTab(evt, id) {
