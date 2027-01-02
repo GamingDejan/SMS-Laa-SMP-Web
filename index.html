@@ -427,7 +427,7 @@
       margin-top: 12px;
     }
 
-    input {
+    input, select, textarea {
       background: var(--bg);
       color: var(--text);
       border: 1px solid var(--border);
@@ -436,9 +436,15 @@
       font-family: 'Inter', sans-serif;
       font-size: 0.95rem;
       min-height: 44px;
+      width: 100%;
     }
 
-    input:focus {
+    textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    input:focus, select:focus, textarea:focus {
       outline: none;
       border-color: var(--primary);
     }
@@ -552,7 +558,9 @@
 
     .modal {
       width: 100%;
-      max-width: 500px;
+      max-width: 540px;
+      max-height: 90vh;
+      overflow-y: auto;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-card);
@@ -560,6 +568,37 @@
       display: flex;
       flex-direction: column;
       gap: 14px;
+    }
+
+    .modal-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .modal-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ticket-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-btn);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.9rem;
+    }
+
+    .ticket-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     footer {
@@ -581,10 +620,15 @@
       color: var(--muted);
     }
 
-    .footer-inner a {
+    .footer-inner a, .footer-link-btn {
       color: var(--secondary);
       text-decoration: none;
       font-weight: 600;
+      background: none;
+      border: 0;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: inherit;
     }
 
     @media (max-width: 960px) {
@@ -613,7 +657,7 @@
         <button class="nav-tab active" id="nav-shop" type="button" onclick="openPageTab('shop')">Shop</button>
         <button class="nav-tab" id="nav-vouchers" type="button" onclick="openPageTab('vouchers')">Gutscheinkarten</button>
         <button class="nav-tab" id="nav-join" type="button" onclick="openPageTab('join')">Beitreten / Guide</button>
-        <a class="btn btn-secondary" href="mailto:support@smslaasmp.de">Support</a>
+        <button class="btn btn-secondary" type="button" onclick="openSupportModal('ticket')">Support</button>
       </nav>
     </div>
   </header>
@@ -781,12 +825,12 @@
     </div>
   </main>
 
-  <!-- Gutschein-Modal (nur Gutscheine, kein Admin-Key im Frontend) -->
+  <!-- Gutschein-Modal -->
   <div class="modal-backdrop" id="buyModal" aria-hidden="true">
     <div class="modal">
       <div style="display:flex; justify-content:space-between; align-items:center;">
         <h3 id="modalTitle">Gutschein einlösen</h3>
-        <button class="btn btn-ghost btn-sm" type="button" onclick="closeBuyModal()">✕</button>
+        <button class="btn btn-ghost btn-sm" type="button" onclick="closeModalById('buyModal')">✕</button>
       </div>
       <p style="color:var(--muted); font-size:0.92rem;">
         Wert: <strong id="modalPrice" style="color:var(--secondary);">€0.00</strong> (nur Bar-Gutschein aus der Schule) · Minecraft-Name (Bedrock mit Punkt davor):
@@ -803,10 +847,86 @@
     </div>
   </div>
 
+  <!-- Support-Modal (Ticket im Browser ODER Support via E-Mail, kein Discord) -->
+  <div class="modal-backdrop" id="supportModal" aria-hidden="true">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3>Support – SMS Laa SMP</h3>
+        <button class="btn btn-ghost btn-sm" type="button" onclick="closeModalById('supportModal')">✕</button>
+      </div>
+
+      <div class="modal-tabs">
+        <button class="btn btn-primary btn-sm" id="supportTabTicket" type="button" onclick="switchSupportTab('ticket')">Ticket im Browser</button>
+        <button class="btn btn-ghost btn-sm" id="supportTabMail" type="button" onclick="switchSupportTab('mail')">Support via E-Mail</button>
+      </div>
+
+      <form id="ticketForm" class="modal-stack" onsubmit="submitTicket(event)">
+        <input type="text" id="ticketPlayer" maxlength="17" required placeholder="Minecraft-Name (z. B. GamingDejan oder .Spieler)">
+        <select id="ticketCategory">
+          <option value="Gutschein / Barzahlung">Gutschein / Barzahlung</option>
+          <option value="Fragments / VIP">Fragments / VIP</option>
+          <option value="Bug / Griefing">Bug / Griefing</option>
+          <option value="Sonstiges">Sonstiges</option>
+        </select>
+        <input type="text" id="ticketCode" maxlength="22" placeholder="Optional: Gutscheincode (z. B. LAA-100-XXXXXX)" style="text-transform:uppercase;">
+        <textarea id="ticketMessage" maxlength="1500" required placeholder="Beschreibe dein Anliegen kurz..."></textarea>
+        <button class="btn btn-primary" id="ticketSubmitBtn" type="submit">Ticket absenden</button>
+      </form>
+
+      <div id="supportMailPanel" class="modal-stack" style="display:none;">
+        <p style="color:var(--muted); font-size:0.92rem;">
+          Schreib direkt an <strong>dejan@smslaasmp.de</strong> – dein E-Mail-Programm öffnet sich mit passendem Betreff.
+        </p>
+        <a
+          class="btn btn-secondary"
+          href="mailto:dejan@smslaasmp.de?subject=SMS%20Laa%20SMP%20Support&body=Minecraft-Name%3A%20%0ACode%20(falls%20vorhanden)%3A%20%0AProblem%3A%20"
+        >
+          E-Mail an dejan@smslaasmp.de öffnen
+        </a>
+      </div>
+
+      <div class="voucher-status" id="supportStatus" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <!-- Admin-Modal (2-Schritt-Login: E-Mail + 20-stelliges Passwort -> E-Mail-OTP -> Tickets) -->
+  <div class="modal-backdrop" id="adminModal" aria-hidden="true">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3>Admin-Panel</h3>
+        <button class="btn btn-ghost btn-sm" type="button" onclick="closeModalById('adminModal')">✕</button>
+      </div>
+
+      <div id="adminLoginStep" class="modal-stack">
+        <input type="email" id="adminEmail" value="dejan@smslaasmp.de" autocomplete="username" required>
+        <input type="password" id="adminPassword" minlength="20" maxlength="20" autocomplete="current-password" placeholder="20-stelliges Passwort" required>
+        <button class="btn btn-primary" id="adminStep1Btn" type="button" onclick="requestAdminOtp()">Code an E-Mail senden</button>
+
+        <div id="adminOtpBox" class="modal-stack" style="display:none; margin-top:4px;">
+          <input type="text" id="adminOtp" inputmode="numeric" maxlength="6" placeholder="6-stelliger E-Mail-Code">
+          <button class="btn btn-secondary" id="adminStep2Btn" type="button" onclick="verifyAdminOtp()">Einloggen</button>
+        </div>
+      </div>
+
+      <div id="adminTicketsPanel" class="modal-stack" style="display:none;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <strong>Offene &amp; geschlossene Tickets</strong>
+          <button class="btn btn-ghost btn-sm" type="button" onclick="loadAdminTickets()">Aktualisieren</button>
+        </div>
+        <div id="adminTicketsList" class="modal-stack"></div>
+      </div>
+
+      <div class="voucher-status" id="adminStatus" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+
   <footer>
     <div class="footer-inner">
       <span>© 2027 SMS Laa SMP · Nicht mit Mojang verbunden</span>
-      <span>Support: <a href="mailto:support@smslaasmp.de">support@smslaasmp.de</a></span>
+      <span style="display:flex; gap:14px; align-items:center; flex-wrap:wrap;">
+        <button class="footer-link-btn" type="button" onclick="openSupportModal('mail')">dejan@smslaasmp.de</button>
+        <button class="footer-link-btn" type="button" onclick="openAdminModal()">Admin</button>
+      </span>
     </div>
   </footer>
 
@@ -826,6 +946,50 @@
       el.textContent = msg;
     }
 
+    function clearStatus(id) {
+      const el = document.getElementById(id);
+      el.className = "voucher-status";
+      el.textContent = "";
+    }
+
+    function openModalById(id) {
+      const modal = document.getElementById(id);
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+    }
+
+    function closeModalById(id) {
+      const modal = document.getElementById(id);
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
+      backdrop.addEventListener("click", (e) => {
+        if (e.target === e.currentTarget) {
+          backdrop.classList.remove("open");
+          backdrop.setAttribute("aria-hidden", "true");
+        }
+      });
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        document.querySelectorAll(".modal-backdrop.open").forEach((m) => {
+          m.classList.remove("open");
+          m.setAttribute("aria-hidden", "true");
+        });
+      }
+    });
+
     function checkVoucherFormat() {
       const code = document.getElementById("checkCodeInput").value.trim().toUpperCase();
       if (!code) return setStatus("checkVoucherStatus", "err", "Bitte einen Code eingeben.");
@@ -840,27 +1004,10 @@
       document.getElementById("modalTitle").textContent = name;
       document.getElementById("modalPrice").textContent = `€${price.toFixed(2)}`;
       document.getElementById("modalVoucher").value = prefill;
-      document.getElementById("modalVoucherStatus").className = "voucher-status";
-      document.getElementById("modalVoucherStatus").textContent = "";
-      const modal = document.getElementById("buyModal");
-      modal.classList.add("open");
-      modal.setAttribute("aria-hidden", "false");
+      clearStatus("modalVoucherStatus");
+      openModalById("buyModal");
       document.getElementById("mcUsername").focus();
     }
-
-    function closeBuyModal() {
-      const modal = document.getElementById("buyModal");
-      modal.classList.remove("open");
-      modal.setAttribute("aria-hidden", "true");
-    }
-
-    document.getElementById("buyModal").addEventListener("click", (e) => {
-      if (e.target === e.currentTarget) closeBuyModal();
-    });
-
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeBuyModal();
-    });
 
     function getFriendlyError(status) {
       switch (status) {
@@ -910,7 +1057,7 @@
         try { data = await res.json(); } catch {}
 
         if (!res.ok || !data?.ok) {
-          setStatus("modalVoucherStatus", "err", getFriendlyError(res.status));
+          setStatus("modalVoucherStatus", "err", data?.error || getFriendlyError(res.status));
           return;
         }
 
@@ -944,6 +1091,186 @@
       navigator.clipboard.writeText(text)
         .then(() => setStatus("modalVoucherStatus", "ok", `Kopiert: ${text}`))
         .catch(() => setStatus("modalVoucherStatus", "err", "Kopieren blockiert – bitte den Text manuell an den Support senden."));
+    }
+
+    // Support-Modal (Ticket im Browser / E-Mail)
+    function switchSupportTab(mode) {
+      const isTicket = mode === "ticket";
+      document.getElementById("ticketForm").style.display = isTicket ? "flex" : "none";
+      document.getElementById("supportMailPanel").style.display = isTicket ? "none" : "flex";
+      document.getElementById("supportTabTicket").className = isTicket ? "btn btn-primary btn-sm" : "btn btn-ghost btn-sm";
+      document.getElementById("supportTabMail").className = !isTicket ? "btn btn-primary btn-sm" : "btn btn-ghost btn-sm";
+      clearStatus("supportStatus");
+    }
+
+    function openSupportModal(mode = "ticket") {
+      switchSupportTab(mode);
+      openModalById("supportModal");
+    }
+
+    async function submitTicket(event) {
+      event.preventDefault();
+      const btn = document.getElementById("ticketSubmitBtn");
+      const player = document.getElementById("ticketPlayer").value.trim();
+      const category = document.getElementById("ticketCategory").value;
+      const code = document.getElementById("ticketCode").value.trim().toUpperCase();
+      const message = document.getElementById("ticketMessage").value.trim();
+
+      if (!PLAYER_PATTERN.test(player)) {
+        return setStatus("supportStatus", "err", "Bitte einen gültigen Minecraft-Namen eingeben.");
+      }
+
+      btn.disabled = true;
+      setStatus("supportStatus", "info", "Ticket wird gespeichert…");
+
+      try {
+        const res = await fetch(`${SHOP_API_BASE}/api/tickets`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ player, category, code, message })
+        });
+        const data = await res.json().catch(() => null);
+        if (!res.ok || !data?.ok) {
+          return setStatus("supportStatus", "err", data?.error || "Ticket konnte nicht gespeichert werden.");
+        }
+        setStatus("supportStatus", "ok", `Ticket erstellt: ${data.ticketId}`);
+        document.getElementById("ticketForm").reset();
+      } catch {
+        setStatus("supportStatus", "err", "Keine Verbindung zum Backend.");
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    // Admin-Panel (2-Schritt E-Mail-OTP + Tickets)
+    async function openAdminModal() {
+      clearStatus("adminStatus");
+      openModalById("adminModal");
+      await loadAdminTickets(true);
+    }
+
+    async function requestAdminOtp() {
+      const btn = document.getElementById("adminStep1Btn");
+      const email = document.getElementById("adminEmail").value.trim();
+      const password = document.getElementById("adminPassword").value;
+
+      if (password.length !== 20) {
+        return setStatus("adminStatus", "err", "Das Passwort muss genau 20 Zeichen lang sein.");
+      }
+
+      btn.disabled = true;
+      setStatus("adminStatus", "info", "Sende 6-stelligen Code an deine E-Mail…");
+
+      try {
+        const res = await fetch(`${SHOP_API_BASE}/api/admin/login`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: "include",
+          body: JSON.stringify({ email, password })
+        });
+        const data = await res.json().catch(() => null);
+        if (!res.ok || !data?.ok) {
+          return setStatus("adminStatus", "err", data?.error || "Login fehlgeschlagen.");
+        }
+        document.getElementById("adminOtpBox").style.display = "flex";
+        setStatus("adminStatus", "ok", "Code gesendet. Bitte aus deinem Postfach eingeben.");
+        document.getElementById("adminOtp").focus();
+      } catch {
+        setStatus("adminStatus", "err", "Keine Verbindung zum Backend.");
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function verifyAdminOtp() {
+      const btn = document.getElementById("adminStep2Btn");
+      const email = document.getElementById("adminEmail").value.trim();
+      const code = document.getElementById("adminOtp").value.trim();
+
+      btn.disabled = true;
+      setStatus("adminStatus", "info", "Prüfe Code…");
+
+      try {
+        const res = await fetch(`${SHOP_API_BASE}/api/admin/verify-otp`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: "include",
+          body: JSON.stringify({ email, code })
+        });
+        const data = await res.json().catch(() => null);
+        if (!res.ok || !data?.ok) {
+          return setStatus("adminStatus", "err", data?.error || "Code ungültig.");
+        }
+        document.getElementById("adminPassword").value = "";
+        document.getElementById("adminOtp").value = "";
+        setStatus("adminStatus", "ok", "Eingeloggt.");
+        await loadAdminTickets();
+      } catch {
+        setStatus("adminStatus", "err", "Keine Verbindung zum Backend.");
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function loadAdminTickets(silent = false) {
+      try {
+        const res = await fetch(`${SHOP_API_BASE}/api/tickets`, { credentials: "include" });
+        const data = await res.json().catch(() => null);
+        if (!res.ok || !data?.ok) {
+          document.getElementById("adminLoginStep").style.display = "flex";
+          document.getElementById("adminTicketsPanel").style.display = "none";
+          if (!silent) setStatus("adminStatus", "err", data?.error || "Nicht eingeloggt.");
+          return;
+        }
+
+        document.getElementById("adminLoginStep").style.display = "none";
+        document.getElementById("adminTicketsPanel").style.display = "flex";
+
+        const list = document.getElementById("adminTicketsList");
+        const tickets = Array.isArray(data.tickets) ? data.tickets : [];
+        if (!tickets.length) {
+          list.innerHTML = `<div class="ticket-card">Keine Tickets vorhanden.</div>`;
+          return;
+        }
+
+        list.innerHTML = tickets.slice().reverse().map((t) => {
+          const nextStatus = t.status === "closed" ? "open" : "closed";
+          return `
+            <div class="ticket-card">
+              <div class="ticket-head">
+                <strong>${escapeHtml(t.id)} · ${escapeHtml(t.player)}</strong>
+                <button class="btn btn-ghost btn-sm" type="button" onclick="toggleTicketStatus('${escapeHtml(t.id)}', '${nextStatus}')">
+                  Status: ${escapeHtml(t.status || "open")} → ${nextStatus}
+                </button>
+              </div>
+              <div style="color:var(--muted);">
+                ${escapeHtml(t.category)}${t.code ? ` · Code: <code>${escapeHtml(t.code)}</code>` : ""}
+              </div>
+              <div>${escapeHtml(t.message)}</div>
+            </div>
+          `;
+        }).join("");
+      } catch {
+        if (!silent) setStatus("adminStatus", "err", "Tickets konnten nicht geladen werden.");
+      }
+    }
+
+    async function toggleTicketStatus(id, status) {
+      try {
+        const res = await fetch(`${SHOP_API_BASE}/api/tickets/${encodeURIComponent(id)}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          credentials: "include",
+          body: JSON.stringify({ status })
+        });
+        const data = await res.json().catch(() => null);
+        if (!res.ok || !data?.ok) {
+          return setStatus("adminStatus", "err", data?.error || "Status-Update fehlgeschlagen.");
+        }
+        await loadAdminTickets();
+      } catch {
+        setStatus("adminStatus", "err", "Keine Verbindung zum Backend.");
+      }
     }
 
     function openPageTab(tab) {
