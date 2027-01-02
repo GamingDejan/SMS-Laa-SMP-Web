@@ -20,7 +20,6 @@
       --muted: rgba(230, 230, 240, 0.65);
       --border: rgba(230, 230, 240, 0.14);
       --ok: #22c55e;
-      --warn: #f59e0b;
       --err: #ef4444;
       --radius-card: 12px;
       --radius-btn: 8px;
@@ -173,12 +172,6 @@
     }
     .btn-ghost:hover { border-color: var(--primary); }
 
-    .btn-danger {
-      background: rgba(239, 68, 68, 0.16);
-      color: #fca5a5;
-      border-color: rgba(239, 68, 68, 0.45);
-    }
-
     .page-tab { display: none; }
     .page-tab.active { display: block; }
 
@@ -249,7 +242,7 @@
     .lead {
       color: var(--muted);
       margin-bottom: 20px;
-      max-width: 55ch;
+      max-width: 60ch;
     }
 
     .actions {
@@ -416,20 +409,12 @@
       letter-spacing: 0.02em;
     }
 
-    /* Gutscheinkarten-Box */
     .voucher-box {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-card);
-      padding: 24px;
+      padding: 28px;
       margin-bottom: 24px;
-    }
-
-    .voucher-grid {
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 24px;
-      align-items: start;
     }
 
     .form-row {
@@ -439,7 +424,7 @@
       margin-top: 12px;
     }
 
-    input, select {
+    input {
       background: var(--bg);
       color: var(--text);
       border: 1px solid var(--border);
@@ -450,7 +435,7 @@
       min-height: 44px;
     }
 
-    input:focus, select:focus {
+    input:focus {
       outline: none;
       border-color: var(--primary);
     }
@@ -468,28 +453,6 @@
     .voucher-status.err { display: block; border-color: rgba(239, 68, 68, 0.5); color: #fca5a5; }
     .voucher-status.info { display: block; border-color: rgba(34, 211, 238, 0.5); color: #67e8f9; }
 
-    .voucher-list {
-      margin-top: 14px;
-      display: grid;
-      gap: 8px;
-    }
-
-    .voucher-item {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-btn);
-      padding: 10px 14px;
-      font-size: 0.88rem;
-    }
-
-    .voucher-item.used { opacity: 0.55; }
-
-    /* Guide */
     .guide {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -572,7 +535,6 @@
       font-size: 0.88em;
     }
 
-    /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -624,7 +586,6 @@
 
     @media (max-width: 960px) {
       .shop-grid { grid-template-columns: repeat(2, 1fr); }
-      .voucher-grid { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 720px) {
@@ -764,44 +725,18 @@
       </section>
     </div>
 
-    <!-- TAB 2: GUTSCHEINKARTEN -->
+    <!-- TAB 2: GUTSCHEINKARTEN (nur prüfen & Hinweis zur Einlösung) -->
     <div class="page-tab" id="page-vouchers">
       <section class="voucher-box">
-        <div class="voucher-grid">
-          <div>
-            <h2>Barzahlung in der Schule mit Gutscheinkarten</h2>
-            <p class="lead" style="margin-top: 8px;">
-              So funktioniert’s: Du zahlst in der Schule bar, bekommst einen Gutscheincode auf einer Karte und kannst ihn hier prüfen oder im Kauf-Fenster einlösen.
-            </p>
-            <div class="form-row">
-              <input type="text" id="checkCodeInput" placeholder="Code eingeben (z. B. LAA-100-ABCD)" style="flex: 1; min-width: 220px; text-transform: uppercase;">
-              <button class="btn btn-secondary" type="button" onclick="checkVoucherCode()">Code prüfen</button>
-            </div>
-            <div class="voucher-status" id="checkVoucherStatus"></div>
-          </div>
-
-          <div>
-            <h3>Gutscheinkarte erstellen (Admin)</h3>
-            <p style="color: var(--muted); font-size: 0.9rem; margin-top: 4px;">
-              Erzeugt Codes lokal im Browser (für ausgedruckte Schul-Gutscheine).
-            </p>
-            <div class="form-row">
-              <select id="voucherValue">
-                <option value="0.40">€0.40 (Fragments 100)</option>
-                <option value="0.70">€0.70 (Fragments 250)</option>
-                <option value="1.25">€1.25 (Fragments 500)</option>
-                <option value="1.50">€1.50 (VIP Rang)</option>
-              </select>
-              <button class="btn btn-primary" type="button" onclick="createVoucher()">Code erzeugen</button>
-            </div>
-            <div class="voucher-status" id="adminVoucherStatus"></div>
-          </div>
+        <h2>Barzahlung in der Schule mit Gutscheinkarten</h2>
+        <p class="lead" style="margin-top: 8px;">
+          In der Schule kannst du bar zahlen und eine gedruckte Gutscheinkarte erhalten. Codes werden zentral verwaltet und nach dem Einlösen im Support/Ticket manuell auf dem Server freigeschaltet.
+        </p>
+        <div class="form-row">
+          <input type="text" id="checkCodeInput" placeholder="Format prüfen (z. B. LAA-100-ABCD)" style="flex: 1; min-width: 240px; text-transform: uppercase;">
+          <button class="btn btn-secondary" type="button" onclick="checkVoucherFormat()">Format prüfen</button>
         </div>
-
-        <div style="margin-top: 24px;">
-          <h3>Gespeicherte Gutscheinkarten</h3>
-          <div class="voucher-list" id="voucherList"></div>
-        </div>
+        <div class="voucher-status" id="checkVoucherStatus"></div>
       </section>
     </div>
 
@@ -843,7 +778,7 @@
     </div>
   </main>
 
-  <!-- Kauf-Modal mit Gutscheinkarten-Einlösung -->
+  <!-- Kauf-Modal -->
   <div class="modal-backdrop" id="buyModal" aria-hidden="true">
     <div class="modal">
       <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -856,12 +791,12 @@
       <input type="text" id="mcUsername" placeholder="z. B. GamingDejan oder .SpielerName">
       <div class="form-row" style="margin-top:0;">
         <input type="text" id="modalVoucher" placeholder="Gutscheinkarte (optional)" style="flex:1; text-transform:uppercase;">
-        <button class="btn btn-ghost" type="button" onclick="applyModalVoucher()">Prüfen</button>
+        <button class="btn btn-ghost" type="button" onclick="prepareVoucherRedeem()">Vormerken</button>
       </div>
       <div class="voucher-status" id="modalVoucherStatus"></div>
       <div class="form-row">
         <a class="btn btn-primary" id="stripePayBtn" href="#" target="_blank" rel="noopener" style="flex:1;">Mit Karte (Stripe) zahlen</a>
-        <button class="btn btn-secondary" type="button" onclick="redeemVoucherOrder()" style="flex:1;">Mit Gutscheinkarte einlösen</button>
+        <button class="btn btn-secondary" type="button" onclick="copyVoucherRequest()" style="flex:1;">Einlöse-Text kopieren</button>
       </div>
     </div>
   </div>
@@ -874,84 +809,26 @@
   </footer>
 
   <script>
-    const STORAGE_KEY = "smslaasmp_vouchers_v1";
-    let currentBuy = { name: "", price: 0, stripeUrl: "", appliedVoucher: null };
+    const CODE_PATTERN = /^LAA-[A-Z0-9]{2,6}-[A-Z0-9]{4,8}$/;
+    let currentBuy = { name: "", price: 0, stripeUrl: "" };
 
-    function loadVouchers() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) return JSON.parse(raw);
-      } catch (_) {}
-      const defaults = [
-        { code: "LAA-VIP-2027", value: 1.50, used: false, redeemedBy: null },
-        { code: "LAA-100-TEST", value: 0.40, used: false, redeemedBy: null }
-      ];
-      saveVouchers(defaults);
-      return defaults;
+    function setStatus(id, type, msg) {
+      const el = document.getElementById(id);
+      el.className = `voucher-status ${type}`;
+      el.textContent = msg;
     }
 
-    function saveVouchers(list) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-    }
-
-    function renderVouchers() {
-      const list = loadVouchers();
-      const box = document.getElementById("voucherList");
-      if (!box) return;
-      if (!list.length) {
-        box.innerHTML = '<p style="color:var(--muted); font-size:0.9rem;">Noch keine Gutscheinkarten gespeichert.</p>';
-        return;
-      }
-      box.innerHTML = list.map(v => `
-        <div class="voucher-item ${v.used ? "used" : ""}">
-          <div>
-            <code>${v.code}</code>
-            <strong style="margin-left:8px;">€${Number(v.value).toFixed(2)}</strong>
-            <span style="margin-left:8px; color:${v.used ? "var(--err)" : "var(--ok)"};">
-              ${v.used ? `Eingelöst${v.redeemedBy ? ` (${v.redeemedBy})` : ""}` : "Aktiv"}
-            </span>
-          </div>
-          <div style="display:flex; gap:6px;">
-            <button class="btn btn-ghost btn-sm" type="button" onclick="copyCode('${v.code}')">Kopieren</button>
-            <button class="btn btn-danger btn-sm" type="button" onclick="deleteVoucher('${v.code}')">Löschen</button>
-          </div>
-        </div>
-      `).join("");
-    }
-
-    function createVoucher() {
-      const val = parseFloat(document.getElementById("voucherValue").value);
-      const rand = Math.random().toString(36).substring(2, 6).toUpperCase();
-      const code = `LAA-${Math.round(val * 100)}-${rand}`;
-      const list = loadVouchers();
-      list.unshift({ code, value: val, used: false, redeemedBy: null });
-      saveVouchers(list);
-      renderVouchers();
-      setStatus("adminVoucherStatus", "ok", `Neuer Code erstellt: ${code} (€${val.toFixed(2)})`);
-    }
-
-    function deleteVoucher(code) {
-      const list = loadVouchers().filter(v => v.code !== code);
-      saveVouchers(list);
-      renderVouchers();
-    }
-
-    function copyCode(code) {
-      navigator.clipboard.writeText(code);
-      setStatus("adminVoucherStatus", "info", `Code ${code} kopiert.`);
-    }
-
-    function checkVoucherCode() {
+    function checkVoucherFormat() {
       const code = document.getElementById("checkCodeInput").value.trim().toUpperCase();
-      const found = loadVouchers().find(v => v.code === code);
       if (!code) return setStatus("checkVoucherStatus", "err", "Bitte einen Code eingeben.");
-      if (!found) return setStatus("checkVoucherStatus", "err", "Code nicht gefunden.");
-      if (found.used) return setStatus("checkVoucherStatus", "err", `Code ${code} wurde bereits eingelöst.`);
-      setStatus("checkVoucherStatus", "ok", `Gültig! Gutschrift: €${Number(found.value).toFixed(2)}.`);
+      if (!CODE_PATTERN.test(code)) {
+        return setStatus("checkVoucherStatus", "err", "Format ungültig. Erwartet wird z. B. LAA-100-ABCD.");
+      }
+      setStatus("checkVoucherStatus", "info", `Format gültig (${code}). Die tatsächliche Gültigkeit wird beim Einlösen durch den Support geprüft.`);
     }
 
     function openBuyModal(name, price, stripeUrl) {
-      currentBuy = { name, price, stripeUrl, appliedVoucher: null };
+      currentBuy = { name, price, stripeUrl };
       document.getElementById("modalTitle").textContent = name;
       document.getElementById("modalPrice").textContent = `€${price.toFixed(2)}`;
       document.getElementById("stripePayBtn").href = stripeUrl;
@@ -965,39 +842,22 @@
       document.getElementById("buyModal").classList.remove("open");
     }
 
-    function applyModalVoucher() {
+    function prepareVoucherRedeem() {
       const code = document.getElementById("modalVoucher").value.trim().toUpperCase();
-      const found = loadVouchers().find(v => v.code === code);
-      if (!found) return setStatus("modalVoucherStatus", "err", "Ungültiger Gutscheincode.");
-      if (found.used) return setStatus("modalVoucherStatus", "err", "Dieser Gutschein wurde schon verwendet.");
-      if (Number(found.value) < currentBuy.price) {
-        return setStatus("modalVoucherStatus", "err", `Gutscheinwert (€${Number(found.value).toFixed(2)}) reicht für €${currentBuy.price.toFixed(2)} nicht aus.`);
+      if (!CODE_PATTERN.test(code)) {
+        return setStatus("modalVoucherStatus", "err", "Bitte einen gültigen Code im Format LAA-XXX-XXXX eingeben.");
       }
-      currentBuy.appliedVoucher = found.code;
-      setStatus("modalVoucherStatus", "ok", `Gutschein ${found.code} akzeptiert! Du kannst jetzt einlösen.`);
+      setStatus("modalVoucherStatus", "info", `Code ${code} vorgemerkt. Klicke auf „Einlöse-Text kopieren“ und sende ihn an den Support.`);
     }
 
-    function redeemVoucherOrder() {
+    function copyVoucherRequest() {
       const mc = document.getElementById("mcUsername").value.trim();
-      const code = (currentBuy.appliedVoucher || document.getElementById("modalVoucher").value).trim().toUpperCase();
+      const code = document.getElementById("modalVoucher").value.trim().toUpperCase();
       if (!mc) return setStatus("modalVoucherStatus", "err", "Bitte zuerst deinen Minecraft-Namen eingeben.");
-      const list = loadVouchers();
-      const idx = list.findIndex(v => v.code === code);
-      if (idx === -1 || list[idx].used) return setStatus("modalVoucherStatus", "err", "Kein gültiger, ungenutzter Gutschein ausgewählt.");
-      if (Number(list[idx].value) < currentBuy.price) {
-        return setStatus("modalVoucherStatus", "err", "Gutscheinwert ist niedriger als der Paketpreis.");
-      }
-      list[idx].used = true;
-      list[idx].redeemedBy = `${mc} (${currentBuy.name})`;
-      saveVouchers(list);
-      renderVouchers();
-      setStatus("modalVoucherStatus", "ok", `Eingelöst für ${mc}! Gib den Code ${code} im Ticket/Support an, damit dein Paket freigeschaltet wird.`);
-    }
-
-    function setStatus(id, type, msg) {
-      const el = document.getElementById(id);
-      el.className = `voucher-status ${type}`;
-      el.textContent = msg;
+      if (!CODE_PATTERN.test(code)) return setStatus("modalVoucherStatus", "err", "Bitte einen gültigen Gutscheincode eingeben.");
+      const text = `Gutschein-Einlösung | Paket: ${currentBuy.name} | Spieler: ${mc} | Code: ${code}`;
+      navigator.clipboard.writeText(text);
+      setStatus("modalVoucherStatus", "ok", `Kopiert: ${text}`);
     }
 
     function openPageTab(tab) {
@@ -1026,8 +886,6 @@
       document.getElementById(id).classList.add("active");
       evt.currentTarget.classList.add("active");
     }
-
-    renderVouchers();
 
     fetch("https://api.mcsrvstat.us/3/mc.smslaasmp.de")
       .then(r => r.json())
