@@ -7,13 +7,13 @@
   <style>
     :root {
       --bg: #0b0b12;
-      --surface: #15151f;
-      --surface-2: #1c1c2a;
-      --text: #e6e6f0;
-      --muted: rgba(230, 230, 240, 0.68);
-      --border: rgba(230, 230, 240, 0.14);
-      --primary: #8b5cf6;
-      --primary-hover: #a78bfa;
+      --surface: #151520;
+      --surface-2: #1c1c2b;
+      --text: #e6e6f2;
+      --muted: rgba(230, 230, 242, 0.72);
+      --border: rgba(230, 230, 242, 0.14);
+      --primary: #7c3aed;
+      --primary-hover: #8b5cf6;
       --secondary: #22d3ee;
       --ok: #22c55e;
       --err: #ef4444;
@@ -23,181 +23,272 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      background: radial-gradient(circle at top, rgba(139, 92, 246, 0.18), transparent 55%), var(--bg);
+      background: radial-gradient(circle at 50% -10%, rgba(124, 58, 237, 0.22), transparent 55%), var(--bg);
       color: var(--text);
       font-family: system-ui, -apple-system, sans-serif;
       line-height: 1.5;
       min-height: 100vh;
     }
 
-    .container {
-      max-width: 1020px;
-      margin: 0 auto;
-      padding: 28px 20px 64px;
+    .sale-badge {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      z-index: 40;
+      background: #ef4444;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 12px 10px;
+      border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
     }
 
-    header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      margin-bottom: 24px;
-      padding-bottom: 18px;
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(11, 11, 18, 0.88);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
 
-    .brand h1 { font-size: 1.6rem; letter-spacing: 0.02em; }
-    .brand p { color: var(--muted); font-size: 0.94rem; }
-
-    .header-actions {
+    .topbar-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 14px 20px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 12px;
+      justify-content: space-between;
+      gap: 14px;
     }
 
-    .status-badge {
-      display: inline-flex;
-      align-items: center;
+    .brand {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
       gap: 8px;
-      padding: 8px 14px;
-      border-radius: 999px;
+    }
+
+    .nav-btn {
       background: var(--surface-2);
-      border: 1px solid var(--border);
-      font-size: 0.9rem;
       color: var(--text);
-    }
-
-    .status-badge .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #9ca3af;
-    }
-
-    .status-badge[data-state="online"] .dot  { background: var(--ok); }
-    .status-badge[data-state="offline"] .dot { background: var(--err); }
-    .status-badge[data-state="loading"] .dot { background: var(--secondary); }
-
-    .btn {
-      border: 0;
-      border-radius: 10px;
-      padding: 11px 18px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 13px;
+      font-size: 0.88rem;
       font-weight: 600;
-      font-size: 0.94rem;
       cursor: pointer;
-      transition: transform 0.12s ease, background 0.15s ease;
     }
-    .btn:active { transform: scale(0.98); }
-    .btn[disabled] { opacity: 0.65; cursor: wait; }
+    .nav-btn.active,
+    .nav-btn:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
 
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover:not([disabled]) { background: var(--primary-hover); color: #0b0b12; }
-
-    .btn-secondary { background: var(--secondary); color: #0b0b12; }
-    .btn-ghost {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 28px 20px 72px;
     }
 
     .banner {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 18px 20px;
-      margin-bottom: 18px;
+      padding: 22px 24px;
       text-align: center;
-      font-size: 1.05rem;
-      font-weight: 600;
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-bottom: 22px;
     }
-    .banner span { color: var(--primary-hover); }
+    .banner span { color: #a855f7; }
 
-    .notice {
-      background: rgba(34, 211, 238, 0.09);
-      border: 1px solid rgba(34, 211, 238, 0.35);
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px 18px;
-      margin-bottom: 28px;
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 24px;
+      align-items: center;
+      margin-bottom: 34px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.85rem;
+      margin-bottom: 14px;
+    }
+    .status-pill .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #9ca3af;
+    }
+    .status-pill[data-state="online"] .dot  { background: var(--ok); }
+    .status-pill[data-state="offline"] .dot { background: var(--err); }
+    .status-pill[data-state="loading"] .dot { background: var(--secondary); }
+
+    .hero h1 { font-size: 2rem; margin-bottom: 8px; }
+    .hero p { color: var(--muted); margin-bottom: 18px; }
+
+    .ip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .ip-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 14px;
+      font-family: monospace;
       font-size: 0.95rem;
     }
-    .notice strong { color: var(--secondary); }
+
+    .bedrock-note { color: var(--muted); font-size: 0.85rem; }
+
+    .hero-logo {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 18px;
+      text-align: center;
+      font-weight: 900;
+      font-size: 1.8rem;
+      letter-spacing: 0.04em;
+      color: #f59e0b;
+    }
+    .hero-logo small {
+      display: block;
+      color: var(--primary-hover);
+      font-size: 1rem;
+      margin-top: 4px;
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+    .section-head h2 { font-size: 1.75rem; margin-bottom: 6px; }
+    .section-head p { color: var(--muted); font-size: 0.95rem; }
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 16px;
-      margin-bottom: 32px;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 20px;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
+    }
+
+    .card-thumb {
+      height: 165px;
+      background:
+        radial-gradient(circle at 50% 10%, rgba(124, 58, 237, 0.25), transparent 70%),
+        #101019;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid var(--border);
+      padding: 14px;
+    }
+
+    .card-thumb img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
       justify-content: space-between;
-      gap: 16px;
     }
 
-    .card .tag {
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--secondary);
-      margin-bottom: 6px;
+    .card-title { font-size: 1.05rem; font-weight: 700; }
+    .card-price { color: var(--secondary); font-weight: 700; }
+
+    .btn {
+      border: 0;
+      border-radius: 9px;
+      padding: 10px 14px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
     }
+    .btn[disabled] { opacity: 0.65; cursor: wait; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover:not([disabled]) { background: var(--primary-hover); }
+    .btn-secondary { background: var(--secondary); color: #0b0b12; }
+    .btn-ghost { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
 
-    .card h2 { font-size: 1.2rem; margin-bottom: 6px; }
-    .card p { color: var(--muted); font-size: 0.92rem; }
-    .price { font-size: 1.35rem; font-weight: 700; margin-top: 8px; }
-
-    .info-box {
+    .info-panel {
+      display: none;
+      margin-top: 28px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 20px;
+      padding: 22px;
       color: var(--muted);
-      font-size: 0.93rem;
     }
-    .info-box code {
-      color: var(--text);
-      background: var(--bg);
-      padding: 2px 6px;
-      border-radius: 6px;
-    }
+    .info-panel.open { display: block; }
 
     /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.72);
+      background: rgba(0, 0, 0, 0.75);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 18px;
-      z-index: 50;
+      z-index: 60;
     }
     .modal-backdrop.open { display: flex; }
 
     .modal-card {
       width: 100%;
-      max-width: 460px;
+      max-width: 450px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 24px;
     }
 
-    .modal-card h3 { font-size: 1.3rem; margin-bottom: 6px; }
-    .modal-sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 18px; }
-
     label {
       display: block;
       font-size: 0.86rem;
       color: var(--muted);
+      margin-top: 12px;
       margin-bottom: 6px;
     }
 
@@ -206,21 +297,15 @@
       background: var(--bg);
       color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 11px 12px;
+      border-radius: 9px;
+      padding: 10px 12px;
       font-size: 0.96rem;
-      margin-bottom: 14px;
-    }
-
-    input:focus {
-      outline: none;
-      border-color: var(--primary-hover);
     }
 
     .modal-actions {
       display: flex;
       gap: 10px;
-      margin-top: 4px;
+      margin-top: 18px;
     }
     .modal-actions .btn { flex: 1; }
 
@@ -228,102 +313,149 @@
       margin-top: 14px;
       font-size: 0.9rem;
       min-height: 22px;
-      color: var(--muted);
     }
     #voucherStatus[data-state="loading"] { color: var(--secondary); }
     #voucherStatus[data-state="ok"] { color: var(--ok); }
     #voucherStatus[data-state="err"] { color: var(--err); }
+
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hero { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 540px) {
+      .grid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="brand">
-        <h1>SMS Laa SMP – Shop</h1>
-        <p>Ausschließlich Gutscheinkarten (Barzahlung in der Schule) · Kein Online-Banking</p>
-      </div>
-      <div class="header-actions">
-        <div id="serverStatusBadge" class="status-badge" data-state="loading">
+  <div class="sale-badge">-50%</div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#">SMS Laa SMP</a>
+      <nav>
+        <button class="nav-btn active" type="button" onclick="showSection('shop', this)">Shop</button>
+        <button class="nav-btn" type="button" onclick="openVoucherModal()">Gutscheinkarten</button>
+        <button class="nav-btn" type="button" onclick="showSection('guide', this)">Beitreten / Guide</button>
+        <button class="nav-btn" type="button" onclick="showSection('support', this)">Support</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="banner">
+      Wusstest du, dass all das Geld zur <span>Sonderschule Laa</span> gespendet wird?
+    </div>
+
+    <section class="hero">
+      <div>
+        <div id="serverStatusBadge" class="status-pill" data-state="loading">
           <span class="dot" aria-hidden="true"></span>
           <span id="serverStatusText">Status wird geprüft…</span>
         </div>
-        <button class="btn btn-secondary" type="button" onclick="openVoucherModal()">Gutschein einlösen</button>
+        <h1>SMS Laa SMP</h1>
+        <p>Survival-Server für unsere Schule. Zusammen bauen, handeln und entspannt zocken – egal ob Java oder Bedrock.</p>
+        <div class="ip-row">
+          <span class="ip-box" id="serverIp">mc.smslaasmp.de</span>
+          <button class="btn btn-primary" type="button" onclick="copyIp()">Kopieren</button>
+          <button class="btn btn-ghost" type="button" onclick="showSection('guide')">Wie joint man?</button>
+        </div>
+        <div class="bedrock-note">Bedrock: mc.smslaasmp.de · Port 20020</div>
       </div>
-    </header>
-
-    <div class="banner">
-      Wusstest du, dass alle Einnahmen an die <span>Sonderschule Laa</span> gespendet werden?
-    </div>
-
-    <div class="notice">
-      <strong>So funktioniert’s:</strong> Hole dir deinen Gutschein-Code im Format <code>LAA-XXX-XXXXXX</code> bar vor Ort und löse ihn hier mit deinem Minecraft-Namen ein.
-    </div>
-
-    <section class="grid" aria-label="Pakete">
-      <article class="card">
-        <div>
-          <div class="tag">Währung</div>
-          <h2>Fragments 100</h2>
-          <p>Startpaket für Items, Handel und Extras auf dem Server.</p>
-          <div class="price">€0.40</div>
-        </div>
-        <button class="btn btn-primary" type="button" onclick="openVoucherModal('LAA-100-')">Code einlösen</button>
-      </article>
-
-      <article class="card">
-        <div>
-          <div class="tag">Währung</div>
-          <h2>Fragments 250</h2>
-          <p>Mittleres Fragments-Paket für Bauprojekte und Upgrades.</p>
-          <div class="price">€0.70</div>
-        </div>
-        <button class="btn btn-primary" type="button" onclick="openVoucherModal('LAA-250-')">Code einlösen</button>
-      </article>
-
-      <article class="card">
-        <div>
-          <div class="tag">Währung</div>
-          <h2>Fragments 500</h2>
-          <p>Großes Fragments-Paket für aktive Spieler.</p>
-          <div class="price">€1.25</div>
-        </div>
-        <button class="btn btn-primary" type="button" onclick="openVoucherModal('LAA-500-')">Code einlösen</button>
-      </article>
-
-      <article class="card">
-        <div>
-          <div class="tag">Rang</div>
-          <h2>VIP (30 Tage)</h2>
-          <p>VIP-Rang für einen Monat inklusive Server-Vorteilen.</p>
-          <div class="price">€1.50</div>
-        </div>
-        <button class="btn btn-primary" type="button" onclick="openVoucherModal('LAA-VIP-')">Code einlösen</button>
-      </article>
+      <div class="hero-logo">
+        SMS LAA
+        <small>SMP</small>
+      </div>
     </section>
 
-    <section class="info-box">
-      Server: <code>mc.smslaasmp.de</code> · Bedrock-Port: <code>20020</code> · Backend-Test lokal: <code>http://localhost:3001</code> · Live-API später über HTTPS-Proxy auf dem Ubuntu-Server.
-    </section>
-  </div>
+    <section id="shopSection">
+      <div class="section-head">
+        <h2>Pakete &amp; Ränge</h2>
+        <p>Ausschließlich Gutscheinkarten (Barzahlung in der Schule) · Kein Online-Banking · Alle Einnahmen werden gespendet</p>
+      </div>
 
-  <div id="voucherModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="voucherTitle" onclick="onBackdropClick(event)">
+      <div class="grid">
+        <article class="card">
+          <div class="card-thumb">
+            <img src="assets/fragments-100.png" alt="Fragments 100" onerror="this.replaceWith(makeFallback('100'))">
+          </div>
+          <div class="card-body">
+            <div>
+              <div class="card-title">Fragments 100</div>
+              <div class="card-price">€0.40</div>
+            </div>
+            <button class="btn btn-primary" type="button" onclick="openVoucherModal('LAA-100-')">Einlösen</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-thumb">
+            <img src="assets/fragments-250.png" alt="Fragments 250" onerror="this.replaceWith(makeFallback('250'))">
+          </div>
+          <div class="card-body">
+            <div>
+              <div class="card-title">Fragments 250</div>
+              <div class="card-price">€0.70</div>
+            </div>
+            <button class="btn btn-primary" type="button" onclick="openVoucherModal('LAA-250-')">Einlösen</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-thumb">
+            <img src="assets/fragments-500.png" alt="Fragments 500" onerror="this.replaceWith(makeFallback('500'))">
+          </div>
+          <div class="card-body">
+            <div>
+              <div class="card-title">Fragments 500</div>
+              <div class="card-price">€1.25</div>
+            </div>
+            <button class="btn btn-primary" type="button" onclick="openVoucherModal('LAA-500-')">Einlösen</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-thumb">
+            <img src="assets/vip.png" alt="VIP Rang" onerror="this.replaceWith(makeFallback('VIP'))">
+          </div>
+          <div class="card-body">
+            <div>
+              <div class="card-title">VIP (30 Tage)</div>
+              <div class="card-price">€1.50</div>
+            </div>
+            <button class="btn btn-secondary" type="button" onclick="openVoucherModal('LAA-VIP-')">Einlösen</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="guidePanel" class="info-panel">
+      <h3>Beitreten / Guide</h3>
+      <p>Java &amp; Bedrock: <strong>mc.smslaasmp.de</strong> (Bedrock-Port <strong>20020</strong>). Nach dem Kauf eines Bar-Gutscheins in der Schule den Code im Modal mit deinem Minecraft-Namen einlösen.</p>
+    </section>
+
+    <section id="supportPanel" class="info-panel">
+      <h3>Support</h3>
+      <p>Bei Problemen mit einem Gutschein bitte Code-Format (<code>LAA-XXX-XXXXXX</code>) und Spielername bereithalten und an das Server-Team wenden.</p>
+    </section>
+  </main>
+
+  <div id="voucherModal" class="modal-backdrop" role="dialog" aria-modal="true" onclick="if(event.target.id==='voucherModal')closeVoucherModal()">
     <div class="modal-card">
-      <h3 id="voucherTitle">Gutschein einlösen</h3>
-      <p class="modal-sub">Jeder Code kann nur einmal eingelöst werden.</p>
-
+      <h3>Gutschein einlösen</h3>
+      <p style="color:var(--muted);font-size:0.9rem;margin-top:4px;">Jeder Code kann nur einmal eingelöst werden.</p>
       <form onsubmit="handleVoucherSubmit(event)">
         <label for="mcPlayer">Minecraft-Spielername</label>
-        <input id="mcPlayer" type="text" placeholder="z. B. CraftingDejan" autocomplete="off" maxlength="16" required>
+        <input id="mcPlayer" type="text" maxlength="16" required placeholder="z. B. CraftingDejan">
 
         <label for="voucherCode">Gutscheincode</label>
-        <input id="voucherCode" type="text" placeholder="LAA-100-XXXXXX" autocomplete="off" maxlength="22" style="text-transform: uppercase;" required>
+        <input id="voucherCode" type="text" maxlength="22" required style="text-transform:uppercase;" placeholder="LAA-100-XXXXXX">
 
         <div class="modal-actions">
           <button id="redeemBtn" class="btn btn-primary" type="submit">Einlösen</button>
           <button class="btn btn-ghost" type="button" onclick="closeVoucherModal()">Schließen</button>
         </div>
       </form>
-
       <p id="voucherStatus" data-state="info" role="status" aria-live="polite"></p>
     </div>
   </div>
@@ -335,26 +467,40 @@
         : "https://api.smslaasmp.de";
 
     const MC_HOST = "mc.smslaasmp.de";
-    const MC_BEDROCK_ADDR = "mc.smslaasmp.de:20020";
-    const USE_BEDROCK_STATUS = true; // auf false stellen, falls Java-Status bevorzugt wird
-
     const PLAYER_REGEX = /^[A-Za-z0-9_]{3,16}$/;
     const CODE_REGEX = /^LAA-[A-Z0-9]{2,6}-[A-Z0-9]{6}$/;
+
+    function makeFallback(label) {
+      const span = document.createElement("span");
+      span.textContent = label;
+      span.style.cssText = "font-weight:900;font-size:1.5rem;color:#a78bfa;";
+      return span;
+    }
+
+    function copyIp() {
+      navigator.clipboard?.writeText(MC_HOST);
+    }
+
+    function showSection(name, btn) {
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      document.getElementById("guidePanel").classList.toggle("open", name === "guide");
+      document.getElementById("supportPanel").classList.toggle("open", name === "support");
+    }
 
     async function refreshServerStatus() {
       const badge = document.getElementById("serverStatusBadge");
       const textEl = document.getElementById("serverStatusText");
       if (!badge || !textEl) return;
 
-      const url = USE_BEDROCK_STATUS
-        ? `https://api.mcsrvstat.us/bedrock/3/${encodeURIComponent(MC_BEDROCK_ADDR)}`
-        : `https://api.mcsrvstat.us/3/${encodeURIComponent(MC_HOST)}`;
-
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 7000);
 
       try {
-        const res = await fetch(url, { cache: "no-store", signal: controller.signal });
+        const res = await fetch(`https://api.mcsrvstat.us/3/${encodeURIComponent(MC_HOST)}`, {
+          cache: "no-store",
+          signal: controller.signal
+        });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
 
@@ -375,63 +521,34 @@
       }
     }
 
-    function setVoucherStatus(message, kind = "info") {
+    function setVoucherStatus(msg, kind = "info") {
       const el = document.getElementById("voucherStatus");
       if (!el) return;
-      el.textContent = message;
+      el.textContent = msg;
       el.dataset.state = kind;
     }
 
     function openVoucherModal(prefill = "") {
       const modal = document.getElementById("voucherModal");
       const codeInput = document.getElementById("voucherCode");
-      const playerInput = document.getElementById("mcPlayer");
-
-      if (prefill && (!codeInput.value || codeInput.value.startsWith("LAA-"))) {
-        codeInput.value = prefill;
-      }
+      if (prefill) codeInput.value = prefill;
       setVoucherStatus("", "info");
       modal.classList.add("open");
-
-      if (!playerInput.value.trim()) {
-        playerInput.focus();
-      } else {
-        codeInput.focus();
-      }
+      document.getElementById("mcPlayer").focus();
     }
 
     function closeVoucherModal() {
       document.getElementById("voucherModal").classList.remove("open");
     }
 
-    function onBackdropClick(event) {
-      if (event.target.id === "voucherModal") {
-        closeVoucherModal();
-      }
-    }
-
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") {
-        closeVoucherModal();
-      }
-    });
-
     function getFriendlyErrorMessage(status) {
       switch (status) {
-        case 400:
-          return "Bitte Spielername und Gutscheincode im Format LAA-XXX-XXXXXX prüfen.";
-        case 401:
-          return "Zugriff verweigert (401). Der Shop-Endpunkt ist nicht freigeschaltet.";
-        case 404:
-          return "Dieser Gutscheincode existiert nicht (404). Tippfehler prüfen.";
-        case 409:
-          return "Dieser Gutschein wurde bereits eingelöst (409).";
-        case 429:
-          return "Zu viele Versuche in kurzer Zeit. Bitte kurz warten.";
-        default:
-          return status >= 500
-            ? "Server- oder RCON-Fehler beim Einlösen. Bitte später erneut versuchen."
-            : `Einlösen fehlgeschlagen (HTTP ${status}).`;
+        case 400: return "Bitte Spielername und Code im Format LAA-XXX-XXXXXX prüfen.";
+        case 401: return "Zugriff verweigert (401). Endpunkt nicht freigeschaltet.";
+        case 404: return "Gutscheincode nicht gefunden (404).";
+        case 409: return "Dieser Gutschein wurde bereits eingelöst (409).";
+        case 429: return "Zu viele Versuche. Bitte kurz warten.";
+        default: return status >= 500 ? "Server- oder RCON-Fehler beim Einlösen." : `Fehler (HTTP ${status}).`;
       }
     }
 
@@ -445,29 +562,23 @@
       const codeInput = document.getElementById("voucherCode");
       const btn = document.getElementById("redeemBtn");
 
-      const player = (playerInput?.value || "").trim();
-      const code = (codeInput?.value || "").trim().toUpperCase();
-      if (codeInput) codeInput.value = code;
+      const player = playerInput.value.trim();
+      const code = codeInput.value.trim().toUpperCase();
+      codeInput.value = code;
 
       if (!PLAYER_REGEX.test(player)) {
-        setVoucherStatus("Ungültiger Spielername (3–16 Zeichen: A–Z, 0–9, _).", "err");
-        playerInput?.focus();
-        return;
+        return setVoucherStatus("Ungültiger Spielername (3–16 Zeichen: A–Z, 0–9, _).", "err");
       }
-
       if (!CODE_REGEX.test(code)) {
-        setVoucherStatus("Ungültiges Code-Format. Erwartet wird LAA-XXX-XXXXXX.", "err");
-        codeInput?.focus();
-        return;
+        return setVoucherStatus("Ungültiges Code-Format (LAA-XXX-XXXXXX).", "err");
       }
 
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 12000);
-
-      const originalLabel = btn.textContent;
+      const oldText = btn.textContent;
       btn.disabled = true;
       btn.textContent = "Wird geprüft…";
-      setVoucherStatus("Gutschein wird geprüft und an das Backend gesendet…", "loading");
+      setVoucherStatus("Gutschein wird geprüft…", "loading");
 
       try {
         const res = await fetch(`${SHOP_API_BASE}/api/redeem`, {
@@ -478,11 +589,7 @@
         });
 
         let data = null;
-        try {
-          data = await res.json();
-        } catch {
-          data = null;
-        }
+        try { data = await res.json(); } catch {}
 
         if (!res.ok || !data?.ok) {
           setVoucherStatus(getFriendlyErrorMessage(res.status), "err");
@@ -493,18 +600,19 @@
           ? `VIP-Rang (${data.reward.days || 30} Tage)`
           : `${data.reward?.amount ?? ""} Fragments`;
 
-        setVoucherStatus(`Erfolgreich eingelöst! ${rewardText} für ${player} wurden ausgelöst.`, "ok");
+        setVoucherStatus(`Erfolgreich eingelöst! ${rewardText} für ${player}.`, "ok");
         codeInput.value = "";
       } catch (err) {
-        if (err?.name === "AbortError") {
-          setVoucherStatus("Zeitüberschreitung: Das Backend hat nicht rechtzeitig geantwortet.", "err");
-        } else {
-          setVoucherStatus("Keine Verbindung zum Backend (Server offline, CORS oder Netzwerk).", "err");
-        }
+        setVoucherStatus(
+          err?.name === "AbortError"
+            ? "Zeitüberschreitung beim Backend."
+            : "Keine Verbindung zum Backend (offline, CORS oder Netzwerk).",
+          "err"
+        );
       } finally {
         clearTimeout(timeoutId);
         btn.disabled = false;
-        btn.textContent = originalLabel;
+        btn.textContent = oldText;
       }
     }
 
