@@ -17,9 +17,11 @@
       --surface: #15151f;
       --surface-2: #1c1c29;
       --text: #e6e6f0;
-      --muted: rgba(230, 230, 240, 0.6);
-      --border: rgba(230, 230, 240, 0.12);
+      --muted: rgba(230, 230, 240, 0.65);
+      --border: rgba(230, 230, 240, 0.14);
       --ok: #22c55e;
+      --warn: #f59e0b;
+      --err: #ef4444;
       --radius-card: 12px;
       --radius-btn: 8px;
     }
@@ -44,10 +46,9 @@
     .container {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 0 24px 48px;
+      padding: 28px 24px 48px;
     }
 
-    /* Fixierter -50% Rabattkreis */
     .rabatt-kreis {
       position: fixed;
       top: 16px;
@@ -68,7 +69,6 @@
       pointer-events: none;
     }
 
-    /* Header */
     header {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
@@ -106,18 +106,28 @@
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 20px;
+      gap: 10px;
     }
 
-    nav a {
+    .nav-tab {
+      background: var(--surface-2);
       color: var(--text);
-      text-decoration: none;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-btn);
+      padding: 10px 16px;
+      font-family: 'Inter', sans-serif;
       font-weight: 600;
       font-size: 0.95rem;
-      transition: color 0.15s;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
     }
 
-    nav a:hover { color: var(--primary); }
+    .nav-tab:hover { border-color: var(--primary); }
+    .nav-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #f8fafc;
+    }
 
     .btn {
       display: inline-flex;
@@ -135,11 +145,16 @@
       transition: background 0.15s, border-color 0.15s, opacity 0.15s;
     }
 
+    .btn-sm {
+      min-height: 36px;
+      padding: 0 12px;
+      font-size: 0.86rem;
+    }
+
     .btn-primary {
       background: var(--primary);
       color: #f8fafc;
     }
-
     .btn-primary:hover {
       background: var(--primary-hover);
       color: #0b0b12;
@@ -149,56 +164,26 @@
       background: var(--secondary);
       color: #0f172a;
     }
-
-    .btn-secondary:hover { opacity: 0.9; }
+    .btn-secondary:hover { opacity: 0.92; }
 
     .btn-ghost {
       background: var(--surface-2);
       color: var(--text);
       border-color: var(--border);
     }
-
     .btn-ghost:hover { border-color: var(--primary); }
 
-    /* Kategorie-Leiste (Tebex Style 1) */
-    .category-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      padding: 24px 0 8px;
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.45);
     }
 
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      padding: 8px 14px;
-      border-radius: var(--radius-card);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      transition: background 0.15s, border-color 0.15s;
-    }
+    .page-tab { display: none; }
+    .page-tab.active { display: block; }
 
-    .pill:hover {
-      background: var(--secondary);
-      color: #0f172a;
-      border-color: var(--secondary);
-    }
-
-    .pill.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #f8fafc;
-    }
-
-    /* Spenden-Banner */
     .donation-banner {
-      margin: 16px 0 28px;
+      margin: 0 0 28px;
       padding: 36px 28px;
       background: #13121b;
       border: 1px solid #262436;
@@ -223,7 +208,6 @@
       color: transparent;
     }
 
-    /* Hero / Server-IP Box */
     .hero {
       display: grid;
       grid-template-columns: 1.35fr 0.65fr;
@@ -330,26 +314,24 @@
       height: auto;
     }
 
-    /* Section Headings */
     .section-title {
       text-align: center;
       font-size: 2rem;
-      margin: 36px 0 20px;
+      margin: 24px 0 12px;
     }
 
     .section-sub {
       text-align: center;
       color: var(--muted);
-      font-size: 0.92rem;
-      margin: -12px 0 24px;
+      font-size: 0.95rem;
+      margin-bottom: 24px;
     }
 
-    /* Shop Grid (Tebex Cards) */
     .shop-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 20px;
-      margin-bottom: 40px;
+      margin-bottom: 28px;
     }
 
     .pkg-card {
@@ -434,13 +416,85 @@
       letter-spacing: 0.02em;
     }
 
+    /* Gutscheinkarten-Box */
+    .voucher-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    .voucher-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .form-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    input, select {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-btn);
+      padding: 10px 14px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      min-height: 44px;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .voucher-status {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-btn);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 0.92rem;
+      display: none;
+    }
+    .voucher-status.ok { display: block; border-color: rgba(34, 197, 94, 0.5); color: #86efac; }
+    .voucher-status.err { display: block; border-color: rgba(239, 68, 68, 0.5); color: #fca5a5; }
+    .voucher-status.info { display: block; border-color: rgba(34, 211, 238, 0.5); color: #67e8f9; }
+
+    .voucher-list {
+      margin-top: 14px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .voucher-item {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-btn);
+      padding: 10px 14px;
+      font-size: 0.88rem;
+    }
+
+    .voucher-item.used { opacity: 0.55; }
+
     /* Guide */
     .guide {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-card);
-      padding: 24px;
-      margin-top: 12px;
+      padding: 28px;
     }
 
     .guide-top {
@@ -449,7 +503,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
     }
 
     .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -477,26 +531,26 @@
       list-style: none;
       counter-reset: step;
       display: grid;
-      gap: 10px;
+      gap: 12px;
     }
 
     .panel li {
       counter-increment: step;
       display: flex;
-      gap: 12px;
+      gap: 14px;
       align-items: flex-start;
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: var(--radius-btn);
-      padding: 14px;
+      padding: 16px;
       color: var(--muted);
-      font-size: 0.94rem;
+      font-size: 0.95rem;
     }
 
     .panel li::before {
       content: counter(step);
-      flex: 0 0 30px;
-      height: 30px;
+      flex: 0 0 32px;
+      height: 32px;
       border-radius: 6px;
       background: var(--surface-2);
       border: 1px solid var(--border);
@@ -518,7 +572,31 @@
       font-size: 0.88em;
     }
 
-    /* Footer */
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 2000;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 500px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
     footer {
       background: var(--surface);
       border-top: 1px solid var(--border);
@@ -546,6 +624,7 @@
 
     @media (max-width: 960px) {
       .shop-grid { grid-template-columns: repeat(2, 1fr); }
+      .voucher-grid { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 720px) {
@@ -562,157 +641,407 @@
 
   <header>
     <div class="header-inner">
-      <a class="brand" href="#">
+      <a class="brand" href="#" onclick="openPageTab('shop'); return false;">
         <img src="logo.png" alt="SMS Laa SMP">
         <span>SMS Laa SMP</span>
       </a>
       <nav>
-        <a href="#fragments">Fragments</a>
-        <a href="#raenge">Ränge</a>
-        <a href="#join">Beitreten</a>
-        <a href="mailto:support@smslaasmp.de">Support</a>
-        <a class="btn btn-primary" href="#fragments">Shop</a>
+        <button class="nav-tab active" id="nav-shop" type="button" onclick="openPageTab('shop')">Shop</button>
+        <button class="nav-tab" id="nav-vouchers" type="button" onclick="openPageTab('vouchers')">Gutscheinkarten</button>
+        <button class="nav-tab" id="nav-join" type="button" onclick="openPageTab('join')">Beitreten / Guide</button>
+        <a class="btn btn-secondary" href="mailto:support@smslaasmp.de">Support</a>
       </nav>
     </div>
   </header>
 
   <main class="container">
-    <!-- Kategorie-Pills -->
-    <div class="category-pills">
-      <a class="pill active" href="#fragments">Fragments</a>
-      <a class="pill" href="#raenge">Ränge</a>
+    <!-- TAB 1: SHOP -->
+    <div class="page-tab active" id="page-shop">
+      <div class="donation-banner">
+        <h1>
+          Wusstest du, dass all das Geld zur
+          <span class="gradient-text">Sonderschule Laa</span>
+          gespendet wird?
+        </h1>
+      </div>
+
+      <section class="hero">
+        <div>
+          <div class="badge">
+            <span class="dot"></span>
+            <span id="statusText">Java &amp; Bedrock · Status wird geladen</span>
+          </div>
+          <h2>SMS Laa SMP</h2>
+          <p class="lead">
+            Survival-Server für unsere Schule. Zusammen bauen, handeln und entspannt zocken – egal ob Java oder Bedrock.
+          </p>
+          <div class="actions">
+            <div class="ip-bar">
+              <code>mc.smslaasmp.de</code>
+              <button type="button" id="copyBtn" onclick="copyIP()">Kopieren</button>
+            </div>
+            <button class="btn btn-secondary" type="button" onclick="openPageTab('join')">Wie joint man?</button>
+          </div>
+          <p class="meta">Bedrock: mc.smslaasmp.de · Port 20020</p>
+        </div>
+        <div class="hero-logo">
+          <img src="logo.png" alt="SMS Laa SMP Logo">
+        </div>
+      </section>
+
+      <h2 class="section-title">Pakete &amp; Ränge</h2>
+      <p class="section-sub">
+        Zahlung per Karte in EUR (ohne Anmeldung) oder bar in der Schule mit Gutscheinkarten · Alle Einnahmen abzgl. Gebühren werden gespendet
+      </p>
+
+      <section class="shop-grid">
+        <div class="pkg-card">
+          <div class="pkg-media">
+            <img src="https://dunb17ur4ymx4.cloudfront.net/packages/images/e720347fd3c6bb20fdccc73edc2e1a28c733ccb5.jpeg" alt="Fragments 100 Paket">
+          </div>
+          <div class="pkg-content">
+            <h3 class="pkg-title">Fragments 100 Paket</h3>
+            <p class="pkg-desc">100 Fragments dauerhaft auf dein Server-Konto. Kontostand im Spiel mit <code>/fragments</code>.</p>
+            <div class="pkg-pricing">
+              <span class="old-price">€0.80</span>
+              <span class="new-price">€0.40</span>
+            </div>
+            <div class="pkg-actions">
+              <button class="btn btn-primary" type="button" onclick="openBuyModal('Fragments 100 Paket', 0.40, 'https://buy.stripe.com/DEIN_LINK_100')">JETZT KAUFEN</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="pkg-card">
+          <div class="pkg-media">
+            <img src="https://dunb17ur4ymx4.cloudfront.net/packages/images/423178b3b5f86cf8dd406cec247ab0b111ccba43.jpeg" alt="Fragments 250 Paket">
+          </div>
+          <div class="pkg-content">
+            <h3 class="pkg-title">Fragments 250 Paket</h3>
+            <p class="pkg-desc">Erhalte 250 Fragments für SMS Laa SMP. Virtuelle In-Game-Währung ohne Echtgeldwert.</p>
+            <div class="pkg-pricing">
+              <span class="old-price">€1.40</span>
+              <span class="new-price">€0.70</span>
+            </div>
+            <div class="pkg-actions">
+              <button class="btn btn-primary" type="button" onclick="openBuyModal('Fragments 250 Paket', 0.70, 'https://buy.stripe.com/DEIN_LINK_250')">JETZT KAUFEN</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="pkg-card">
+          <div class="pkg-media">
+            <img src="https://dunb17ur4ymx4.cloudfront.net/packages/images/ea7f93f9e1bd160d67378b3cb259c3dc52e3fcb8.jpeg" alt="Fragments 500 Paket">
+          </div>
+          <div class="pkg-content">
+            <h3 class="pkg-title">Fragments 500 Paket</h3>
+            <p class="pkg-desc">Erhalte 500 Fragments für SMS Laa SMP. Virtuelle In-Game-Währung ohne Echtgeldwert.</p>
+            <div class="pkg-pricing">
+              <span class="old-price">€2.50</span>
+              <span class="new-price">€1.25</span>
+            </div>
+            <div class="pkg-actions">
+              <button class="btn btn-primary" type="button" onclick="openBuyModal('Fragments 500 Paket', 1.25, 'https://buy.stripe.com/DEIN_LINK_500')">JETZT KAUFEN</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="pkg-card">
+          <div class="pkg-media">
+            <img src="https://dunb17ur4ymx4.cloudfront.net/packages/images/bc2418a12fa4daf4f991d656be6085ee3fc2046b.jpg" alt="VIP Rang">
+          </div>
+          <div class="pkg-content">
+            <h3 class="pkg-title">VIP Rang (1 Monat)</h3>
+            <p class="pkg-desc">VIP-Titel neben deinem Namen, Fliegen am Spawn, eigenes VIP-Kit und bessere tägliche Belohnungen.</p>
+            <div class="pkg-pricing">
+              <span class="new-price">€1.50</span>
+            </div>
+            <div class="pkg-actions">
+              <button class="btn btn-secondary" type="button" onclick="openBuyModal('VIP Rang (1 Monat)', 1.50, 'https://buy.stripe.com/DEIN_LINK_VIP')">JETZT KAUFEN</button>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
 
-    <!-- Spenden-Banner -->
-    <div class="donation-banner">
-      <h1>
-        Wusstest du, dass all das Geld zur
-        <span class="gradient-text">Sonderschule Laa</span>
-        gespendet wird?
-      </h1>
+    <!-- TAB 2: GUTSCHEINKARTEN -->
+    <div class="page-tab" id="page-vouchers">
+      <section class="voucher-box">
+        <div class="voucher-grid">
+          <div>
+            <h2>Barzahlung in der Schule mit Gutscheinkarten</h2>
+            <p class="lead" style="margin-top: 8px;">
+              So funktioniert’s: Du zahlst in der Schule bar, bekommst einen Gutscheincode auf einer Karte und kannst ihn hier prüfen oder im Kauf-Fenster einlösen.
+            </p>
+            <div class="form-row">
+              <input type="text" id="checkCodeInput" placeholder="Code eingeben (z. B. LAA-100-ABCD)" style="flex: 1; min-width: 220px; text-transform: uppercase;">
+              <button class="btn btn-secondary" type="button" onclick="checkVoucherCode()">Code prüfen</button>
+            </div>
+            <div class="voucher-status" id="checkVoucherStatus"></div>
+          </div>
+
+          <div>
+            <h3>Gutscheinkarte erstellen (Admin)</h3>
+            <p style="color: var(--muted); font-size: 0.9rem; margin-top: 4px;">
+              Erzeugt Codes lokal im Browser (für ausgedruckte Schul-Gutscheine).
+            </p>
+            <div class="form-row">
+              <select id="voucherValue">
+                <option value="0.40">€0.40 (Fragments 100)</option>
+                <option value="0.70">€0.70 (Fragments 250)</option>
+                <option value="1.25">€1.25 (Fragments 500)</option>
+                <option value="1.50">€1.50 (VIP Rang)</option>
+              </select>
+              <button class="btn btn-primary" type="button" onclick="createVoucher()">Code erzeugen</button>
+            </div>
+            <div class="voucher-status" id="adminVoucherStatus"></div>
+          </div>
+        </div>
+
+        <div style="margin-top: 24px;">
+          <h3>Gespeicherte Gutscheinkarten</h3>
+          <div class="voucher-list" id="voucherList"></div>
+        </div>
+      </section>
     </div>
 
-    <!-- Server Hero -->
-    <section class="hero">
-      <div>
-        <div class="badge">
-          <span class="dot"></span>
-          <span id="statusText">Java &amp; Bedrock · Status wird geladen</span>
-        </div>
-        <h2>SMS Laa SMP</h2>
-        <p class="lead">
-          Survival-Server für unsere Schule. Zusammen bauen, handeln und entspannt zocken – egal ob Java oder Bedrock.
-        </p>
-        <div class="actions">
-          <div class="ip-bar">
-            <code>mc.smslaasmp.de</code>
-            <button type="button" id="copyBtn" onclick="copyIP()">Kopieren</button>
+    <!-- TAB 3: BEITRETEN / GUIDE -->
+    <div class="page-tab" id="page-join">
+      <section class="guide">
+        <div class="guide-top">
+          <h2>Konsole &amp; Handy Guide</h2>
+          <div class="tabs" role="tablist">
+            <button class="tab-btn active" type="button" onclick="openTab(event, 'dns')">BedrockConnect DNS</button>
+            <button class="tab-btn" type="button" onclick="openTab(event, 'app')">Handy-App</button>
+            <button class="tab-btn" type="button" onclick="openTab(event, 'mobile')">Mobil / Windows</button>
           </div>
-          <a class="btn btn-secondary" href="#fragments">Zum Shop</a>
         </div>
-        <p class="meta">Bedrock: mc.smslaasmp.de · Port 20020</p>
-      </div>
-      <div class="hero-logo">
-        <img src="logo.png" alt="SMS Laa SMP Logo">
-      </div>
-    </section>
 
-    <!-- Fragments Shop -->
-    <h2 class="section-title" id="fragments">Fragments</h2>
-    <p class="section-sub">Zahlung per Karte in EUR (ohne Anmeldung) · Alle Einnahmen abzgl. Gebühren werden gespendet</p>
+        <div class="panel active" id="dns">
+          <ol>
+            <li><div><strong>DNS manuell setzen</strong>PS4/PS5, Xbox oder Switch auf manuell stellen: primär <code>104.238.130.180</code> (PS-Fallback: <code>45.55.68.52</code>), sekundär <code>8.8.8.8</code>.</div></li>
+            <li><div><strong>Minecraft neu starten</strong>Unter Server einen Partner-Server öffnen, damit das BedrockConnect-Menü erscheint.</div></li>
+            <li><div><strong>Server verbinden</strong>Adresse <code>mc.smslaasmp.de</code> und Port <code>20020</code> eintragen.</div></li>
+          </ol>
+        </div>
 
-    <section class="shop-grid">
-      <div class="pkg-card">
-        <div class="pkg-media">
-          <img src="https://dunb17ur4ymx4.cloudfront.net/packages/images/e720347fd3c6bb20fdccc73edc2e1a28c733ccb5.jpeg" alt="Fragments 100 Paket">
+        <div class="panel" id="app">
+          <ol>
+            <li><div><strong>App öffnen</strong>BedrockConnect oder BedrockTogether auf dem Handy starten.</div></li>
+            <li><div><strong>Gleiches WLAN</strong>Konsole und Handy müssen im selben Netzwerk sein.</div></li>
+            <li><div><strong>Unter Freunde joinen</strong><code>mc.smslaasmp.de</code> (Port <code>20020</code>) starten und auf der Konsole den LAN-Eintrag wählen.</div></li>
+          </ol>
         </div>
-        <div class="pkg-content">
-          <h3 class="pkg-title">Fragments 100 Paket</h3>
-          <p class="pkg-desc">100 Fragments dauerhaft auf dein Server-Konto. Kontostand im Spiel mit <code>/fragments</code>.</p>
-          <div class="pkg-pricing">
-            <span class="old-price">€0.80</span>
-            <span class="new-price">€0.40</span>
-          </div>
-          <div class="pkg-actions">
-            <a class="btn btn-primary" href="https://buy.stripe.com/DEIN_LINK_100" target="_blank" rel="noopener">JETZT KAUFEN</a>
-          </div>
+
+        <div class="panel" id="mobile">
+          <ol>
+            <li><div><strong>Server hinzufügen</strong>Spielen → Server → ganz nach unten scrollen.</div></li>
+            <li><div><strong>Daten eintragen</strong>Name: <code>SMS Laa SMP</code>, Adresse: <code>mc.smslaasmp.de</code>, Port: <code>20020</code>.</div></li>
+          </ol>
         </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Kauf-Modal mit Gutscheinkarten-Einlösung -->
+  <div class="modal-backdrop" id="buyModal" aria-hidden="true">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3 id="modalTitle">Paket kaufen</h3>
+        <button class="btn btn-ghost btn-sm" type="button" onclick="closeBuyModal()">✕</button>
       </div>
-
-      <div class="pkg-card">
-        <div class="pkg-media">
-          <img src="https://dunb17ur4ymx4.cloudfront.net/packages/images/423178b3b5f86cf8dd406cec247ab0b111ccba43.jpeg" alt="Fragments 250 Paket">
-        </div>
-        <div class="pkg-content">
-          <h3 class="pkg-title">Fragments 250 Paket</h3>
-          <p class="pkg-desc">Erhalte 250 Fragments für SMS Laa SMP. Virtuelle In-Game-Währung ohne Echtgeldwert.</p>
-          <div class="pkg-pricing">
-            <span class="old-price">€1.40</span>
-            <span class="new-price">€0.70</span>
-          </div>
-          <div class="pkg-actions">
-            <a class="btn btn-primary" href="https://buy.stripe.com/DEIN_LINK_250" target="_blank" rel="noopener">JETZT KAUFEN</a>
-          </div>
-        </div>
+      <p style="color:var(--muted); font-size:0.92rem;">
+        Preis: <strong id="modalPrice" style="color:var(--secondary);">€0.00</strong> · Minecraft-Name (Bedrock mit Punkt davor):
+      </p>
+      <input type="text" id="mcUsername" placeholder="z. B. GamingDejan oder .SpielerName">
+      <div class="form-row" style="margin-top:0;">
+        <input type="text" id="modalVoucher" placeholder="Gutscheinkarte (optional)" style="flex:1; text-transform:uppercase;">
+        <button class="btn btn-ghost" type="button" onclick="applyModalVoucher()">Prüfen</button>
       </div>
-
-      <div class="pkg-card">
-        <div class="pkg-media">
-          <img src="https://dunb17ur4ymx4.cloudfront.net/packages/images/ea7f93f9e1bd160d67378b3cb259c3dc52e3fcb8.jpeg" alt="Fragments 500 Paket">
-        </div>
-        <div class="pkg-content">
-          <h3 class="pkg-title">Fragments 500 Paket</h3>
-          <p class="pkg-desc">Erhalte 500 Fragments für SMS Laa SMP. Virtuelle In-Game-Währung ohne Echtgeldwert.</p>
-          <div class="pkg-pricing">
-            <span class="old-price">€2.50</span>
-            <span class="new-price">€1.25</span>
-          </div>
-          <div class="pkg-actions">
-            <a class="btn btn-primary" href="https://buy.stripe.com/DEIN_LINK_500" target="_blank" rel="noopener">JETZT KAUFEN</a>
-          </div>
-        </div>
+      <div class="voucher-status" id="modalVoucherStatus"></div>
+      <div class="form-row">
+        <a class="btn btn-primary" id="stripePayBtn" href="#" target="_blank" rel="noopener" style="flex:1;">Mit Karte (Stripe) zahlen</a>
+        <button class="btn btn-secondary" type="button" onclick="redeemVoucherOrder()" style="flex:1;">Mit Gutscheinkarte einlösen</button>
       </div>
+    </div>
+  </div>
 
-      <!-- VIP Rang direkt daneben -->
-      <div class="pkg-card" id="raenge">
-        <div class="pkg-media">
-          <img src="https://dunb17ur4ymx4.cloudfront.net/packages/images/bc2418a12fa4daf4f991d656be6085ee3fc2046b.jpg" alt="VIP Rang">
-        </div>
-        <div class="pkg-content">
-          <h3 class="pkg-title">VIP Rang (1 Monat)</h3>
-          <p class="pkg-desc">VIP-Titel neben deinem Namen, Fliegen am Spawn, eigenes VIP-Kit und bessere tägliche Belohnungen.</p>
-          <div class="pkg-pricing">
-            <span class="new-price">€1.50</span>
+  <footer>
+    <div class="footer-inner">
+      <span>© 2027 SMS Laa SMP · Nicht mit Mojang verbunden</span>
+      <span>Support: <a href="mailto:support@smslaasmp.de">support@smslaasmp.de</a></span>
+    </div>
+  </footer>
+
+  <script>
+    const STORAGE_KEY = "smslaasmp_vouchers_v1";
+    let currentBuy = { name: "", price: 0, stripeUrl: "", appliedVoucher: null };
+
+    function loadVouchers() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (_) {}
+      const defaults = [
+        { code: "LAA-VIP-2027", value: 1.50, used: false, redeemedBy: null },
+        { code: "LAA-100-TEST", value: 0.40, used: false, redeemedBy: null }
+      ];
+      saveVouchers(defaults);
+      return defaults;
+    }
+
+    function saveVouchers(list) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    }
+
+    function renderVouchers() {
+      const list = loadVouchers();
+      const box = document.getElementById("voucherList");
+      if (!box) return;
+      if (!list.length) {
+        box.innerHTML = '<p style="color:var(--muted); font-size:0.9rem;">Noch keine Gutscheinkarten gespeichert.</p>';
+        return;
+      }
+      box.innerHTML = list.map(v => `
+        <div class="voucher-item ${v.used ? "used" : ""}">
+          <div>
+            <code>${v.code}</code>
+            <strong style="margin-left:8px;">€${Number(v.value).toFixed(2)}</strong>
+            <span style="margin-left:8px; color:${v.used ? "var(--err)" : "var(--ok)"};">
+              ${v.used ? `Eingelöst${v.redeemedBy ? ` (${v.redeemedBy})` : ""}` : "Aktiv"}
+            </span>
           </div>
-          <div class="pkg-actions">
-            <a class="btn btn-secondary" href="https://buy.stripe.com/DEIN_LINK_VIP" target="_blank" rel="noopener">JETZT KAUFEN</a>
+          <div style="display:flex; gap:6px;">
+            <button class="btn btn-ghost btn-sm" type="button" onclick="copyCode('${v.code}')">Kopieren</button>
+            <button class="btn btn-danger btn-sm" type="button" onclick="deleteVoucher('${v.code}')">Löschen</button>
           </div>
         </div>
-      </div>
-    </section>
+      `).join("");
+    }
 
-    <!-- Guide -->
-    <section class="guide" id="join">
-      <div class="guide-top">
-        <h2>Konsole &amp; Handy Guide</h2>
-        <div class="tabs" role="tablist">
-          <button class="tab-btn active" type="button" onclick="openTab(event, 'dns')">BedrockConnect DNS</button>
-          <button class="tab-btn" type="button" onclick="openTab(event, 'app')">Handy-App</button>
-          <button class="tab-btn" type="button" onclick="openTab(event, 'mobile')">Mobil / Windows</button>
-        </div>
-      </div>
+    function createVoucher() {
+      const val = parseFloat(document.getElementById("voucherValue").value);
+      const rand = Math.random().toString(36).substring(2, 6).toUpperCase();
+      const code = `LAA-${Math.round(val * 100)}-${rand}`;
+      const list = loadVouchers();
+      list.unshift({ code, value: val, used: false, redeemedBy: null });
+      saveVouchers(list);
+      renderVouchers();
+      setStatus("adminVoucherStatus", "ok", `Neuer Code erstellt: ${code} (€${val.toFixed(2)})`);
+    }
 
-      <div class="panel active" id="dns">
-        <ol>
-          <li><div><strong>DNS manuell setzen</strong>PS4/PS5, Xbox oder Switch auf manuell stellen: primär <code>104.238.130.180</code> (PS-Fallback: <code>45.55.68.52</code>), sekundär <code>8.8.8.8</code>.</div></li>
-          <li><div><strong>Minecraft neu starten</strong>Unter Server einen Partner-Server öffnen, damit das BedrockConnect-Menü erscheint.</div></li>
-          <li><div><strong>Server verbinden</strong>Adresse <code>mc.smslaasmp.de</code> und Port <code>20020</code> eintragen.</div></li>
-        </ol>
-      </div>
+    function deleteVoucher(code) {
+      const list = loadVouchers().filter(v => v.code !== code);
+      saveVouchers(list);
+      renderVouchers();
+    }
 
-      <div class="panel" id="app">
-        <ol>
-          <li><div><strong>App öffnen</strong>BedrockConnect oder BedrockTogether auf dem Handy starten.</div></li>
-          <li><div><strong>Gleiches WLAN</strong>Konsole und Handy müssen im selben Netzwerk sein.</div></li>
-          <li><div><strong>Unter Freunde joinen</strong><code>mc.smslaasmp.de</code> (Port <code>20020</code>) starten und auf der Konsole den LAN-Eintrag wählen.</div></li>
-        </ol>
+    function copyCode(code) {
+      navigator.clipboard.writeText(code);
+      setStatus("adminVoucherStatus", "info", `Code ${code} kopiert.`);
+    }
+
+    function checkVoucherCode() {
+      const code = document.getElementById("checkCodeInput").value.trim().toUpperCase();
+      const found = loadVouchers().find(v => v.code === code);
+      if (!code) return setStatus("checkVoucherStatus", "err", "Bitte einen Code eingeben.");
+      if (!found) return setStatus("checkVoucherStatus", "err", "Code nicht gefunden.");
+      if (found.used) return setStatus("checkVoucherStatus", "err", `Code ${code} wurde bereits eingelöst.`);
+      setStatus("checkVoucherStatus", "ok", `Gültig! Gutschrift: €${Number(found.value).toFixed(2)}.`);
+    }
+
+    function openBuyModal(name, price, stripeUrl) {
+      currentBuy = { name, price, stripeUrl, appliedVoucher: null };
+      document.getElementById("modalTitle").textContent = name;
+      document.getElementById("modalPrice").textContent = `€${price.toFixed(2)}`;
+      document.getElementById("stripePayBtn").href = stripeUrl;
+      document.getElementById("modalVoucher").value = "";
+      document.getElementById("modalVoucherStatus").className = "voucher-status";
+      document.getElementById("modalVoucherStatus").textContent = "";
+      document.getElementById("buyModal").classList.add("open");
+    }
+
+    function closeBuyModal() {
+      document.getElementById("buyModal").classList.remove("open");
+    }
+
+    function applyModalVoucher() {
+      const code = document.getElementById("modalVoucher").value.trim().toUpperCase();
+      const found = loadVouchers().find(v => v.code === code);
+      if (!found) return setStatus("modalVoucherStatus", "err", "Ungültiger Gutscheincode.");
+      if (found.used) return setStatus("modalVoucherStatus", "err", "Dieser Gutschein wurde schon verwendet.");
+      if (Number(found.value) < currentBuy.price) {
+        return setStatus("modalVoucherStatus", "err", `Gutscheinwert (€${Number(found.value).toFixed(2)}) reicht für €${currentBuy.price.toFixed(2)} nicht aus.`);
+      }
+      currentBuy.appliedVoucher = found.code;
+      setStatus("modalVoucherStatus", "ok", `Gutschein ${found.code} akzeptiert! Du kannst jetzt einlösen.`);
+    }
+
+    function redeemVoucherOrder() {
+      const mc = document.getElementById("mcUsername").value.trim();
+      const code = (currentBuy.appliedVoucher || document.getElementById("modalVoucher").value).trim().toUpperCase();
+      if (!mc) return setStatus("modalVoucherStatus", "err", "Bitte zuerst deinen Minecraft-Namen eingeben.");
+      const list = loadVouchers();
+      const idx = list.findIndex(v => v.code === code);
+      if (idx === -1 || list[idx].used) return setStatus("modalVoucherStatus", "err", "Kein gültiger, ungenutzter Gutschein ausgewählt.");
+      if (Number(list[idx].value) < currentBuy.price) {
+        return setStatus("modalVoucherStatus", "err", "Gutscheinwert ist niedriger als der Paketpreis.");
+      }
+      list[idx].used = true;
+      list[idx].redeemedBy = `${mc} (${currentBuy.name})`;
+      saveVouchers(list);
+      renderVouchers();
+      setStatus("modalVoucherStatus", "ok", `Eingelöst für ${mc}! Gib den Code ${code} im Ticket/Support an, damit dein Paket freigeschaltet wird.`);
+    }
+
+    function setStatus(id, type, msg) {
+      const el = document.getElementById(id);
+      el.className = `voucher-status ${type}`;
+      el.textContent = msg;
+    }
+
+    function openPageTab(tab) {
+      document.querySelectorAll(".page-tab").forEach(el => el.classList.remove("active"));
+      document.querySelectorAll(".nav-tab").forEach(el => el.classList.remove("active"));
+      document.getElementById("page-" + tab).classList.add("active");
+      const navBtn = document.getElementById("nav-" + tab);
+      if (navBtn) navBtn.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function copyIP() {
+      navigator.clipboard.writeText("mc.smslaasmp.de");
+      const btn = document.getElementById("copyBtn");
+      btn.textContent = "Kopiert";
+      btn.classList.add("copied");
+      setTimeout(() => {
+        btn.textContent = "Kopieren";
+        btn.classList.remove("copied");
+      }, 1800);
+    }
+
+    function openTab(evt, id) {
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      evt.currentTarget.classList.add("active");
+    }
+
+    renderVouchers();
+
+    fetch("https://api.mcsrvstat.us/3/mc.smslaasmp.de")
+      .then(r => r.json())
+      .then(d => {
+        const el = document.getElementById("statusText");
+        if (d.online) {
+          el.textContent = `Online · ${d.players.online}/${d.players.max} Spieler`;
+        } else {
+          el.textContent = "Java & Bedrock · mc.smslaasmp.de";
+        }
+      })
+      .catch(() => {
+        document.getElementById("statusText").textContent = "Java & Bedrock · mc.smslaasmp.de";
+      });
+  </script>
+</body>
+</html>
