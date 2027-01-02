@@ -174,9 +174,20 @@
       color: var(--text);
       border: 1px solid var(--border);
       padding: 12px 18px;
+      display: inline-block;
     }
 
     .btn:hover { border-color: var(--accent); }
+
+    .btn-accent {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+
+    .btn-accent:hover {
+      opacity: 0.9;
+    }
 
     .meta {
       margin-top: 12px;
@@ -222,6 +233,91 @@
     .card p {
       color: var(--muted);
       font-size: 0.92rem;
+    }
+
+    /* Shop-Bereich */
+    .shop {
+      margin-bottom: 36px;
+    }
+
+    .shop-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .shop-head h2 {
+      font-size: 1.3rem;
+    }
+
+    .shop-note {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .shop-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .shop-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .shop-card.featured {
+      border-color: var(--accent);
+    }
+
+    .shop-tag {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .shop-card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 4px;
+    }
+
+    .shop-card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .shop-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .price {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .shop-card .btn {
+      padding: 9px 14px;
+      font-size: 0.85rem;
     }
 
     .guide {
@@ -355,7 +451,7 @@
     @media (max-width: 780px) {
       .hero { grid-template-columns: 1fr; }
       .hero-logo-wrap { order: -1; }
-      .cards { grid-template-columns: 1fr; }
+      .cards, .shop-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -368,9 +464,9 @@
       </a>
       <nav>
         <a href="#infos">Infos</a>
+        <a href="#shop">Shop</a>
         <a href="#join">Beitreten</a>
         <a href="mailto:support@smslaasmp.de">Support</a>
-        <a href="https://sms-laa-smp.tebex.store/" target="_blank" rel="noopener">Store</a>
       </nav>
     </header>
 
@@ -390,7 +486,7 @@
               <code>mc.smslaasmp.de</code>
               <button type="button" id="copyBtn" onclick="copyIP()">Kopieren</button>
             </div>
-            <a class="btn" href="https://sms-laa-smp.tebex.store/" target="_blank" rel="noopener">Store öffnen</a>
+            <a class="btn" href="#shop">Zum Shop</a>
           </div>
           <p class="meta">Bedrock: mc.smslaasmp.de · Port 20020</p>
         </div>
@@ -411,6 +507,51 @@
         <div class="card">
           <h2>Crossplay</h2>
           <p>PC über <code>mc.smslaasmp.de</code>, Konsole und Handy mit Port <code>20020</code>.</p>
+        </div>
+      </section>
+
+      <!-- Neuer Shop-Bereich -->
+      <section class="shop" id="shop">
+        <div class="shop-head">
+          <h2>Shop</h2>
+          <span class="shop-note">Zahlung per Karte in EUR · Vergabe im Spiel nach Bestätigung</span>
+        </div>
+        <div class="shop-grid">
+          <div class="shop-card">
+            <div>
+              <span class="shop-tag">Fragments</span>
+              <h3>100 Fragments</h3>
+              <p>Für deinen In-Game-Kontostand auf dem SMP.</p>
+            </div>
+            <div class="shop-bottom">
+              <span class="price">2,99 €</span>
+              <a class="btn btn-accent" href="https://buy.stripe.com/DEIN_LINK_1" target="_blank" rel="noopener">Kaufen</a>
+            </div>
+          </div>
+
+          <div class="shop-card featured">
+            <div>
+              <span class="shop-tag">Beliebt</span>
+              <h3>500 Fragments</h3>
+              <p>Mehr Fragments zum besseren Preis.</p>
+            </div>
+            <div class="shop-bottom">
+              <span class="price">9,99 €</span>
+              <a class="btn btn-accent" href="https://buy.stripe.com/DEIN_LINK_2" target="_blank" rel="noopener">Kaufen</a>
+            </div>
+          </div>
+
+          <div class="shop-card">
+            <div>
+              <span class="shop-tag">Unterstützung</span>
+              <h3>Supporter-Rang</h3>
+              <p>Cosmetic-Extras &amp; Support für den Server.</p>
+            </div>
+            <div class="shop-bottom">
+              <span class="price">4,99 €</span>
+              <a class="btn" href="https://buy.stripe.com/DEIN_LINK_3" target="_blank" rel="noopener">Kaufen</a>
+            </div>
+          </div>
         </div>
       </section>
 
